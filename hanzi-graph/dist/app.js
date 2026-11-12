@@ -1,0 +1,128 @@
+'use strict';
+const D = window.HANZI_DATA;
+const nodes = new Map(D.nodes.map(n => [n.id, n]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const degree = id => D.edges.filter(e => e.source === id || e.target === id).length;
+let selected = nodes.has('学') ? '学' : D.nodes[0].id;
+let overview = false;
+const eligible = n => !$('deck').value || n.decks.includes($('deck').value) || (n.component && D.nodes.some(w => w.id.includes(n.id) && w.decks.includes($('deck').value)));
+const fold = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s/g,'');
+function library() {
+  const q = fold($('search').value.trim());
+  const list = D.nodes.filter(n => eligible(n) && (q ? fold(n.id + n.pinyin + n.meaning).includes(q) : n.id.length === 1))
+    .sort((a,b) => degree(b.id)-degree(a.id) || a.id.localeCompare(b.id,'zh'));
+  $('list-title').textContent = q ? 'MATCHES' : 'CHARACTERS';
+  $('list-count').textContent = list.length;
+  $('library-list').innerHTML = list.length ? list.map(n => `<button class="entry ${n.id === selected ? 'active' : ''}" data-id="${esc(n.id)}" role="listitem" aria-label="Explore ${esc(n.id)}"><span class="hanzi">${esc(n.id)}</span><span><small>${esc(n.pinyin || 'component')}</small><small>${esc(n.meaning.slice(0,24))}</small></span><span class="badge">${degree(n.id)}</span></button>`).join('') : '<p class="empty">No matches. Try another character, meaning, or deck.</p>';
+}
+function scopedEdges(list) {
+  const edges=[];
+  for(const b of list) for(const a of list) {
+    if(a.id.length>=b.id.length || !b.id.includes(a.id))continue;
+    if(list.some(m=>m.id.length>a.id.length && m.id.length<b.id.length && m.id.includes(a.id) && b.id.includes(m.id)))continue;
+    const i=b.id.indexOf(a.id);
+    edges.push({source:a.id,target:b.id,before:b.id.slice(0,i),after:b.id.slice(i+a.id.length)});
+  }
+  return edges;
+}
+function equation(e) {return `${e.before ? e.before+' + ' : ''}${e.source}${e.after ? ' + '+e.after : ''} → ${e.target}`;}
+function detail() {
+  const n = nodes.get(selected);
+  const edges = scopedEdges(D.nodes.filter(eligible)).filter(e => e.source === selected || e.target === selected);
+  $('detail').innerHTML = `<div class="eyebrow">${n.component ? 'FOUND INSIDE YOUR WORDS' : 'FROM YOUR ANKI'}</div><div class="big" lang="zh">${esc(n.id)}</div><div class="pinyin">${esc(n.pinyin)}</div><div class="meaning">${esc(n.meaning)}</div><span class="chip">${n.component ? 'Component · no standalone card' : n.id.length === 1 ? 'Character card' : 'Vocabulary card'}</span>${n.decks.map(d=>`<small>${esc(d)}</small>`).join('')}<hr><div class="eyebrow">HOW IT CONNECTS</div><div class="relations">${edges.length ? edges.map(e => `<button class="connection" data-id="${esc(e.source === selected ? e.target : e.source)}">${esc(equation(e))}<small>${esc(nodes.get(e.target).meaning)}</small></button>`).join('') : '<p class="empty">No additions found in this snapshot and deck.</p>'}</div>${n.hint ? `<hr><div class="eyebrow">YOUR CARD’S HINT</div><p class="hint">${esc(n.hint)}</p>` : ''}`;
+}
+function family() {
+  return D.nodes.filter(n => eligible(n) && (overview || n.id.includes(selected) || selected.includes(n.id)));
+}
+// Use one coordinate unit per CSS pixel. Node rectangles and connector ends
+// share the same geometry, including after zooming or resizing.
+function arrange(visible, edges) {
+  const levels = [...new Set(visible.map(n=>n.id.length))].sort((a,b)=>a-b);
+  const groups = levels.map(k=>visible.filter(n=>n.id.length===k).sort((a,b)=>a.id.localeCompare(b.id,'zh')));
+  const order = new Map();
+  const update = ()=>groups.forEach(g=>g.forEach((n,i)=>order.set(n.id,i-(g.length-1)/2)));
+  update();
+  // Barycentric sweeps place related words beside one another, reducing crossings.
+  for(let sweep=0;sweep<8;sweep++) {
+    const direction=sweep%2 ? -1 : 1;
+    const indices=groups.map((_,i)=>i);if(direction<0)indices.reverse();
+    for(const i of indices) {
+      const neighbors=id=>edges.filter(e=>direction>0?e.target===id:e.source===id).map(e=>order.get(direction>0?e.source:e.target));
+      const score=n=>{const ns=neighbors(n.id);return ns.length?ns.reduce((a,b)=>a+b,0)/ns.length:order.get(n.id);};
+      groups[i].sort((a,b)=>score(a)-score(b)||a.id.localeCompare(b.id,'zh'));update();
+    }
+  }
+  const positions=new Map();let x=0;
+  const widths=groups.map(g=>Math.max(...g.map(n=>Math.max(90,n.id.length*23+32))));
+  const rows=Math.max(...groups.map(g=>g.length),1),height=Math.max(390,rows*100+100);
+  groups.forEach((g,i)=>{const w=widths[i];x+=w/2;g.forEach((n,j)=>positions.set(n.id,{x,y:(height/2)+(j-(g.length-1)/2)*100,w:Math.max(90,n.id.length*23+32),h:62}));x+=w/2+150;});
+  return {positions,groups,width:x-150+200,height};
+}
+function draw() {
+  if (!window.Plotly) {$('graph').textContent = 'Plotly is missing. Keep plotly.min.js beside this page, or open Hanzi-Words.html.';return;}
+  const style=getComputedStyle(document.documentElement),colorVar=name=>style.getPropertyValue(name).trim();
+  const visible=family(),ids=new Set(visible.map(n=>n.id));
+  const edges=$('deck').value?scopedEdges(visible):D.edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
+  const {positions:pos,groups,width,height}=arrange(visible,edges);
+  const viewport=$('graph').parentElement;
+  const available=Math.max(300,viewport.clientWidth||700);
+  // Grow the canvas instead of shrinking the text. Crowded families scroll.
+  const canvasWidth=Math.max(available,width),canvasHeight=height;
+  const shapes=[],annotations=[],edgeX=[],edgeY=[],edgeText=[];
+  const active=e=>e.source===selected||e.target===selected;
+  for(const e of [...edges].sort((a,b)=>Number(active(a))-Number(active(b)))) {
+    const a=pos.get(e.source),b=pos.get(e.target),x0=a.x+a.w/2+3,x1=b.x-b.w/2-8;
+    const c=(x1-x0)*.5,color=active(e)?colorVar('--graph-active-edge'):colorVar('--graph-edge');
+    shapes.push({type:'path',path:`M ${x0},${a.y} C ${x0+c},${a.y} ${x1-c},${b.y} ${x1},${b.y}`,line:{color,width:active(e)?1.8:1.1},layer:'below'});
+    // One small arrowhead follows the horizontal tangent at the card boundary.
+    shapes.push({type:'path',path:`M ${x1-5},${b.y-3} L ${x1},${b.y} L ${x1-5},${b.y+3}`,line:{color,width:1.4},layer:'below'});
+    edgeX.push((x0+x1)/2);edgeY.push((a.y+b.y)/2);edgeText.push(esc(equation(e)));
+    if(!overview && active(e)) {
+      // Place each label on its own incoming lane, just before the destination.
+      const t=e.source===selected?.82:.18,ty=t*t*(3-2*t);
+      annotations.push({x:x0+(x1-x0)*t,y:a.y+(b.y-a.y)*ty-13,text:esc([e.before?'+'+e.before+' before':'',e.after?'+'+e.after:''].filter(Boolean).join(' · ')),showarrow:false,xanchor:'center',font:{size:10,color:colorVar('--graph-label')},bgcolor:colorVar('--surface'),borderpad:3});
+    }
+  }
+  for(const n of visible) {
+    const p=pos.get(n.id),isSelected=n.id===selected;
+    shapes.push({type:'rect',x0:p.x-p.w/2,x1:p.x+p.w/2,y0:p.y-p.h/2,y1:p.y+p.h/2,fillcolor:isSelected?colorVar('--graph-selected'):n.component?colorVar('--graph-component'):colorVar('--surface'),line:{color:isSelected?colorVar('--graph-active'):colorVar('--graph-border'),width:isSelected?1.8:1,dash:n.component?'dot':'solid'},layer:'below'});
+  }
+  groups.forEach(g=>{const p=pos.get(g[0].id);annotations.push({x:p.x,y:20,text:g[0].id.length===1?'CHARACTERS':g[0].id.length+' CHARACTERS',showarrow:false,font:{size:9,color:colorVar('--graph-heading')},yanchor:'top'});});
+  const trace={type:'scatter',mode:'markers+text',x:visible.map(n=>pos.get(n.id).x),y:visible.map(n=>pos.get(n.id).y-6),text:visible.map(n=>esc(n.id)),customdata:visible.map(n=>n.id),textposition:'middle center',textfont:{size:21,color:colorVar('--ink'),family:'Noto Sans CJK SC, Microsoft YaHei, sans-serif'},marker:{size:48,color:'rgba(0,0,0,0)'},hovertext:visible.map(n=>`${esc(n.id)}<br>${esc(n.pinyin)}<br>${esc(n.meaning)}<br>${n.component?'Component only':'In your Anki'}`),hovertemplate:'%{hovertext}<extra></extra>'};
+  const readings={type:'scatter',mode:'text',x:visible.map(n=>pos.get(n.id).x),y:visible.map(n=>pos.get(n.id).y+17),text:visible.map(n=>esc(n.component?'component':n.pinyin.length<25?n.pinyin:'Anki entry')),customdata:visible.map(n=>n.id),textfont:{size:10,color:colorVar('--graph-reading')},hoverinfo:'skip'};
+  const edgeHover={type:'scatter',mode:'markers',x:edgeX,y:edgeY,marker:{size:14,color:'rgba(0,0,0,0)'},text:edgeText,hovertemplate:'%{text}<extra></extra>'};
+  $('family-title').innerHTML=overview?'All connections':`${esc(selected)} <span>and its connections</span>`;
+  $('overview').textContent=overview?'Word family':'All connections';
+  $('shown').textContent=`${visible.length} nodes · ${edges.length} links`;
+  Plotly.react('graph',[edgeHover,trace,readings],{width:canvasWidth,height:canvasHeight,margin:{l:50,r:50,t:0,b:0},paper_bgcolor:colorVar('--surface'),plot_bgcolor:colorVar('--surface'),showlegend:false,dragmode:'pan',xaxis:{visible:false,range:[-50,canvasWidth-150]},yaxis:{visible:false,range:[height,0]},shapes,annotations,hoverlabel:{bgcolor:colorVar('--surface'),bordercolor:colorVar('--graph-border'),font:{color:colorVar('--ink'),size:13}},font:{family:'system-ui'},clickmode:'event'},{responsive:false,scrollZoom:false,displayModeBar:false}).then(()=>{
+    $('graph').removeAllListeners('plotly_click');
+    $('graph').on('plotly_click',ev=>{const id=ev.points?.find(p=>p.customdata)?.customdata;if(nodes.has(id))choose(id);});
+    if(!overview){const p=pos.get(selected);viewport.scrollTop=Math.max(0,p.y-viewport.clientHeight/2);}
+  }).catch(err=>{console.error(err);$('graph').textContent='The graph could not render. Reload the page to retry.';});
+}
+function choose(id) {selected=id;overview=false;library();detail();draw();}
+$('stats').innerHTML=`<div><b>${D.nodes.filter(n=>n.id.length===1).length}</b><span>characters</span></div><div><b>${D.nodes.filter(n=>n.id.length>1).length}</b><span>words & expressions</span></div><div><b>${D.edges.length}</b><span>connections</span></div>`;
+const decks=[...new Set(D.nodes.flatMap(n=>n.decks))].sort();
+decks.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;$('deck').appendChild(o);});
+$('source').textContent=`${D.meta.source} · ${D.meta.noteCount} notes`;
+$('source').title=`${D.meta.excludedCount} sentence, exercise, numeric, or mixed-text entries omitted. Components without cards are marked. Only notes captured from Anki are included. Pinyin and meanings are copied from your cards. This is character addition, not historical etymology.`;
+$('search').addEventListener('input',library);
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){const match=$('library-list').querySelector('[data-id]');if(match)choose(match.dataset.id);}});
+$('deck').addEventListener('change',()=>{if(!eligible(nodes.get(selected))){selected=D.nodes.filter(eligible).sort((a,b)=>degree(b.id)-degree(a.id))[0]?.id || selected;}library();detail();draw();});
+document.addEventListener('click',e=>{const button=e.target.closest('[data-id]');if(button&&nodes.has(button.dataset.id))choose(button.dataset.id);});
+$('reset').addEventListener('click',()=>{draw();$('graph').parentElement.scrollLeft=0;});
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(draw,150);});
+$('overview').addEventListener('click',()=>{overview=!overview;draw();});
+function applyTheme(dark,save=false){
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  const button=$('theme-toggle');button.textContent=dark?'☀ Light':'☾ Night';
+  button.setAttribute('aria-pressed',String(dark));
+  button.setAttribute('aria-label',dark?'Switch to light theme':'Switch to night theme');
+  button.title=button.getAttribute('aria-label');
+  document.querySelector('meta[name="theme-color"]').content=dark?'#111a16':'#eeeee5';
+  if(save){try{localStorage.setItem('hanzi-theme',dark?'dark':'light');}catch(e){}}
+}
+applyTheme(document.documentElement.dataset.theme==='dark');
+$('theme-toggle').addEventListener('click',()=>{applyTheme(document.documentElement.dataset.theme!=='dark',true);draw();});
+library();detail();draw();

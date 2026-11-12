@@ -1,0 +1,9 @@
+# Local caches, tooling, and historical previews
+__pycache__/
+*.py[cod]
+.venv/
+/outputs/
+/.openai/
+/backups/
+
+# Keep data/ and dist/: offline rebuild input and published website.
