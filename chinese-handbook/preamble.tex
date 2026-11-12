@@ -1,0 +1,121 @@
+% Engine: XeLaTeX
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{Noto Sans Mono CJK SC}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+
+\usepackage[a4paper,top=22mm,bottom=21mm,left=22mm,right=22mm,headheight=22pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage[table]{xcolor}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{167C80}
+\definecolor{blue}{HTML}{2563EB}
+\definecolor{green}{HTML}{16845B}
+\definecolor{yellow}{HTML}{A66A12}
+\definecolor{red}{HTML}{C2413A}
+\definecolor{paleBlue}{HTML}{EFF6FF}
+\definecolor{paleGreen}{HTML}{ECFDF5}
+\definecolor{paleYellow}{HTML}{FFFBEB}
+\definecolor{paleRed}{HTML}{FEF2F2}
+\definecolor{tablealt}{HTML}{F4F8FC}
+\definecolor{tone1}{HTML}{D32F2F}
+\definecolor{tone2}{HTML}{388E3C}
+\definecolor{tone3}{HTML}{1976D2}
+\definecolor{tone4}{HTML}{7B1FA2}
+\definecolor{tone5}{HTML}{666666}
+\newcommand{\pysyl}[2]{\textcolor{tone#1}{#2}}
+
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\newtcolorbox{formula}{
+  enhanced,breakable,
+  colback=paleBlue,colframe=blue!55!white,
+  boxrule=0.55pt,arc=1.5mm,
+  left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,
+  before skip=4pt,after skip=7pt
+}
+\newtcolorbox{note}{
+  enhanced,breakable,
+  colback=paleYellow,colframe=yellow!65!black,
+  boxrule=0.55pt,arc=1.5mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=8pt
+}
+\newtcolorbox{mistake}{
+  enhanced,breakable,
+  colback=paleRed,colframe=red!65!white,
+  boxrule=0.55pt,arc=1.5mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=8pt
+}
+
+\usepackage{booktabs,longtable,array,tabularx,etoolbox}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.23}
+\AtBeginEnvironment{longtable}{\rowcolors{2}{tablealt}{white}\small}
+\AtBeginEnvironment{tabular}{\small}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{7pt}
+\newcommand{\tablehanzi}[1]{\fontsize{13pt}{15pt}\selectfont #1}
+% Matching tags connect an exception or special case with its examples.
+\newcommand{\exceptiontag}[1]{\textcolor{yellow}{\textbf{[E#1]}}}
+
+% Russian sound cues sit above and to the right of each pinyin entry.
+\newfontfamily\phoneticrussianfont{DejaVu Serif}
+\newcommand{\rucue}[1]{{\phoneticrussianfont #1}}
+\newcommand{\aspirated}[1]{#1\textsuperscript{\ensuremath{\uparrow}}}
+\newcommand{\phoneticcell}[2]{%
+  \parbox[c][14mm][c]{\linewidth}{%
+    \raggedleft{\color{teal}\fontsize{7.5pt}{9pt}\selectfont\rucue{#2}}\par
+    \vspace{1mm}%
+    {\centering\color{tone5}\fontsize{10.5pt}{12pt}\selectfont #1\par}%
+  }%
+}
+
+\usepackage{enumitem}
+\usepackage{needspace}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{0.65em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{navy}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{13pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{teal}{MANDARIN CHINESE}}
+\fancyhead[R]{\small\textcolor{gray}{\ifnum\value{section}>0 CHAPTER \thesection\else CONTENTS\fi}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!55}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=teal,
+  urlcolor=blue,
+  pdftitle={Chinese Grammar Handbook — Beginner Chinese},
+  pdfauthor={Chinese Grammar Handbook}
+}
+\usepackage{bookmark}
+
+% Pandoc list spacing helper
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{calc}
+\providecommand{\real}[1]{#1}

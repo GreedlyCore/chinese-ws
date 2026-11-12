@@ -1,0 +1,70 @@
+# Chinese Grammar Handbook
+
+This project contains the LaTeX source and a standalone entry point. Build the rendered PDF locally; generated output is excluded from Git.
+
+## Files
+
+- `main.tex` — LaTeX document entry point
+- `preamble.tex` — page layout, fonts, colors, tables, and callout styles
+- `chapter1.tex` — Chapter 1: Phonetics
+- `chapter2.tex` — Chapter 2: Sentence Construction, with review of lessons 2–6
+- `chapter3.tex` — Chapter 3: Health, Campus Life, and Questions (lesson 7)
+- `chapter4.tex` — Chapter 4: Introductions, Study, and Daily Routines (lesson 8)
+- `build/main.pdf` — rendered handbook
+- `sources/` — page-by-page lecture and textbook transcriptions, visual OCR notes, ordered textbook photos, and vocabulary reference
+- `Makefile` — rebuild commands
+- `pdf.sh` — build wrapper with optional cleanup and engine selection
+- `install.sh` — Ubuntu 22.04 dependency installer
+- `latexmkrc` — `latexmk` configuration
+
+## Requirements
+
+- XeLaTeX
+- Pandoc 3.x
+- Noto CJK fonts (`Noto Serif CJK SC`, `Noto Sans CJK SC`, `Noto Sans Mono CJK SC`)
+- DejaVu Serif for Russian pronunciation cues in Chapter 1
+- LaTeX packages available through a standard TeX Live installation, including `xeCJK`, `tcolorbox`, `booktabs`, and `longtable`
+- TikZ for the sentence-structure and distance diagrams (rendered directly as vector graphics)
+
+## Build
+
+On Ubuntu 22.04, install the required TeX Live packages first:
+
+```bash
+bash install.sh
+```
+
+Run from this directory:
+
+```bash
+make
+```
+
+The build runs `latexmk` with XeLaTeX and writes compiler output to `artifacts/`.
+The final PDF is copied to `build/main.pdf` after a successful build.
+
+To remove generated build files:
+
+```bash
+make clean
+```
+
+## Lecture sources and vocabulary scope
+
+Lessons 1–8 (396 PDF pages) were extracted page by page and visually checked
+against rendered slides. Chapter 4 also uses textbook lesson 8, pp. 58–68,
+visually transcribed from eleven photos. Upright copies in
+`sources/textbook8-pages/` restore textbook page order; originals were kept locally in `../zzz/`
+and are not included in this repository. They are not needed to build the handbook. Page 58 is inferred from the facing page 59; the remaining
+page numbers are visible. The Markdown transcripts in `sources/` retain page
+numbers and document image-only content, diagrams, and source errors. See
+[`sources/README.md`](sources/README.md) for the chapter mapping and review notes.
+
+Chapters 1–3 use lessons 1–7 and the available Chinese Anki vocabulary.
+Chapter 4 adds lesson 8 vocabulary and glosses the textbook's optional
+speaking-task words. Earlier grammar is cross-referenced rather than retaught.
+The textbook's final listening exercise needs a recording that was not supplied;
+its missing answers are not invented.
+
+The Anki reference uses local exports dated November 8, 2026; live collection
+access was unavailable. No Anki notes, media, or scheduling data were changed.
