@@ -71,7 +71,7 @@ def build():
             node['noteIds']=sorted(set(node['noteIds']+[nid]))
     for w in list(nodes):
         for c in w:
-            nodes.setdefault(c,dict(id=c,pinyin='',meaning='Character found inside your vocabulary',hint='',decks=[],noteIds=[],component=True))
+            nodes.setdefault(c,dict(id=c,pinyin='',meaning='No standalone Anki card',hint='',decks=[],noteIds=[],component=True))
     edges=[]
     for b in nodes:
         for a in nodes:

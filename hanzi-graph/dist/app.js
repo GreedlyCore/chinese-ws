@@ -10,11 +10,11 @@ const eligible = n => !$('deck').value || n.decks.includes($('deck').value) || (
 const fold = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s/g,'');
 function library() {
   const q = fold($('search').value.trim());
-  const list = D.nodes.filter(n => eligible(n) && (q ? fold(n.id + n.pinyin + n.meaning).includes(q) : n.id.length === 1))
+  const list = D.nodes.filter(n => eligible(n) && (q ? fold(n.id + n.pinyin + n.meaning).includes(q) : n.id.length === 1 && degree(n.id) > 0))
     .sort((a,b) => degree(b.id)-degree(a.id) || a.id.localeCompare(b.id,'zh'));
   $('list-title').textContent = q ? 'MATCHES' : 'CHARACTERS';
   $('list-count').textContent = list.length;
-  $('library-list').innerHTML = list.length ? list.map(n => `<button class="entry ${n.id === selected ? 'active' : ''}" data-id="${esc(n.id)}" role="listitem" aria-label="Explore ${esc(n.id)}"><span class="hanzi">${esc(n.id)}</span><span><small>${esc(n.pinyin || 'component')}</small><small>${esc(n.meaning.slice(0,24))}</small></span><span class="badge">${degree(n.id)}</span></button>`).join('') : '<p class="empty">No matches. Try another character, meaning, or deck.</p>';
+  $('library-list').innerHTML = list.length ? list.map(n => `<button class="entry ${n.id === selected ? 'active' : ''}" data-id="${esc(n.id)}" role="listitem" aria-label="Explore ${esc(n.id)}"><span class="hanzi">${esc(n.id)}</span><span><small>${esc(n.pinyin || 'Appears inside a word')}</small><small>${esc(n.meaning.slice(0,24))}</small></span><span class="badge">${degree(n.id)}</span></button>`).join('') : '<p class="empty">No matches. Try another character, meaning, or deck.</p>';
 }
 function scopedEdges(list) {
   const edges=[];
@@ -30,7 +30,7 @@ function equation(e) {return `${e.before ? e.before+' + ' : ''}${e.source}${e.af
 function detail() {
   const n = nodes.get(selected);
   const edges = scopedEdges(D.nodes.filter(eligible)).filter(e => e.source === selected || e.target === selected);
-  $('detail').innerHTML = `<div class="eyebrow">${n.component ? 'FOUND INSIDE YOUR WORDS' : 'FROM YOUR ANKI'}</div><div class="big" lang="zh">${esc(n.id)}</div><div class="pinyin">${esc(n.pinyin)}</div><div class="meaning">${esc(n.meaning)}</div><span class="chip">${n.component ? 'Component · no standalone card' : n.id.length === 1 ? 'Character card' : 'Vocabulary card'}</span>${n.decks.map(d=>`<small>${esc(d)}</small>`).join('')}<hr><div class="eyebrow">HOW IT CONNECTS</div><div class="relations">${edges.length ? edges.map(e => `<button class="connection" data-id="${esc(e.source === selected ? e.target : e.source)}">${esc(equation(e))}<small>${esc(nodes.get(e.target).meaning)}</small></button>`).join('') : '<p class="empty">No additions found in this snapshot and deck.</p>'}</div>${n.hint ? `<hr><div class="eyebrow">YOUR CARD’S HINT</div><p class="hint">${esc(n.hint)}</p>` : ''}`;
+  $('detail').innerHTML = `<div class="eyebrow">${n.component ? 'APPEARS INSIDE AN ANKI WORD' : 'ANKI CARD'}</div><div class="big" lang="zh">${esc(n.id)}</div><div class="pinyin">${esc(n.pinyin)}</div><div class="meaning">${esc(n.meaning)}</div><span class="chip">${n.component ? 'No standalone card' : n.id.length === 1 ? 'Character card' : 'Vocabulary card'}</span>${n.decks.map(d=>`<small>${esc(d)}</small>`).join('')}<hr><div class="eyebrow">CONNECTIONS</div><div class="relations">${edges.length ? edges.map(e => `<button class="connection" data-id="${esc(e.source === selected ? e.target : e.source)}">${esc(equation(e))}<small>${esc(nodes.get(e.target).meaning)}</small></button>`).join('') : '<p class="empty">No related entries in this deck.</p>'}</div>${n.hint ? `<hr><div class="eyebrow">CARD HINT</div><p class="hint">${esc(n.hint)}</p>` : ''}`;
 }
 function family() {
   return D.nodes.filter(n => eligible(n) && (overview || n.id.includes(selected) || selected.includes(n.id)));
@@ -89,10 +89,10 @@ function draw() {
     shapes.push({type:'rect',x0:p.x-p.w/2,x1:p.x+p.w/2,y0:p.y-p.h/2,y1:p.y+p.h/2,fillcolor:isSelected?colorVar('--graph-selected'):n.component?colorVar('--graph-component'):colorVar('--surface'),line:{color:isSelected?colorVar('--graph-active'):colorVar('--graph-border'),width:isSelected?1.8:1,dash:n.component?'dot':'solid'},layer:'below'});
   }
   groups.forEach(g=>{const p=pos.get(g[0].id);annotations.push({x:p.x,y:20,text:g[0].id.length===1?'CHARACTERS':g[0].id.length+' CHARACTERS',showarrow:false,font:{size:9,color:colorVar('--graph-heading')},yanchor:'top'});});
-  const trace={type:'scatter',mode:'markers+text',x:visible.map(n=>pos.get(n.id).x),y:visible.map(n=>pos.get(n.id).y-6),text:visible.map(n=>esc(n.id)),customdata:visible.map(n=>n.id),textposition:'middle center',textfont:{size:21,color:colorVar('--ink'),family:'Noto Sans CJK SC, Microsoft YaHei, sans-serif'},marker:{size:48,color:'rgba(0,0,0,0)'},hovertext:visible.map(n=>`${esc(n.id)}<br>${esc(n.pinyin)}<br>${esc(n.meaning)}<br>${n.component?'Component only':'In your Anki'}`),hovertemplate:'%{hovertext}<extra></extra>'};
-  const readings={type:'scatter',mode:'text',x:visible.map(n=>pos.get(n.id).x),y:visible.map(n=>pos.get(n.id).y+17),text:visible.map(n=>esc(n.component?'component':n.pinyin.length<25?n.pinyin:'Anki entry')),customdata:visible.map(n=>n.id),textfont:{size:10,color:colorVar('--graph-reading')},hoverinfo:'skip'};
+  const trace={type:'scatter',mode:'markers+text',x:visible.map(n=>pos.get(n.id).x),y:visible.map(n=>pos.get(n.id).y-6),text:visible.map(n=>esc(n.id)),customdata:visible.map(n=>n.id),textposition:'middle center',textfont:{size:21,color:colorVar('--ink'),family:'Noto Sans CJK SC, Microsoft YaHei, sans-serif'},marker:{size:48,color:'rgba(0,0,0,0)'},hovertext:visible.map(n=>`${esc(n.id)}<br>${esc(n.pinyin)}<br>${esc(n.meaning)}<br>${n.component?'Appears inside a word':'Anki card'}`),hovertemplate:'%{hovertext}<extra></extra>'};
+  const readings={type:'scatter',mode:'text',x:visible.map(n=>pos.get(n.id).x),y:visible.map(n=>pos.get(n.id).y+17),text:visible.map(n=>esc(n.component?'inside a word':n.pinyin.length<25?n.pinyin:'Anki entry')),customdata:visible.map(n=>n.id),textfont:{size:10,color:colorVar('--graph-reading')},hoverinfo:'skip'};
   const edgeHover={type:'scatter',mode:'markers',x:edgeX,y:edgeY,marker:{size:14,color:'rgba(0,0,0,0)'},text:edgeText,hovertemplate:'%{text}<extra></extra>'};
-  $('family-title').innerHTML=overview?'All connections':`${esc(selected)} <span>and its connections</span>`;
+  $('family-title').innerHTML=overview?'All connections':`${esc(selected)} <span>related entries</span>`;
   $('overview').textContent=overview?'Word family':'All connections';
   $('shown').textContent=`${visible.length} nodes · ${edges.length} links`;
   Plotly.react('graph',[edgeHover,trace,readings],{width:canvasWidth,height:canvasHeight,margin:{l:50,r:50,t:0,b:0},paper_bgcolor:colorVar('--surface'),plot_bgcolor:colorVar('--surface'),showlegend:false,dragmode:'pan',xaxis:{visible:false,range:[-50,canvasWidth-150]},yaxis:{visible:false,range:[height,0]},shapes,annotations,hoverlabel:{bgcolor:colorVar('--surface'),bordercolor:colorVar('--graph-border'),font:{color:colorVar('--ink'),size:13}},font:{family:'system-ui'},clickmode:'event'},{responsive:false,scrollZoom:false,displayModeBar:false}).then(()=>{
