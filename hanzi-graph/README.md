@@ -22,6 +22,15 @@ To rebuild offline from the saved snapshot:
 python3 build_page.py
 ```
 
+To hide entries from both the local and published graph, create `banlist.txt` in
+this folder and put one exact Hanzi entry on each line. Blank lines and lines
+starting with `#` are ignored. The file is intentionally excluded from Git; only
+the rebuilt website contains the effect of the list.
+
+After changing the banlist, run `python3 build_page.py`, commit the updated
+`dist/` files and `Hanzi-Words.html`, and push. A push to `main` that changes
+`hanzi-graph/dist/` automatically starts the Pages deployment.
+
 Plotly event reference: https://plotly.com/javascript/plotlyjs-events/
 
 ## Repository and hosting

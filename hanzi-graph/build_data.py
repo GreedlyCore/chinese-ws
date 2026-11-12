@@ -5,6 +5,17 @@ from zoneinfo import ZoneInfo
 import argparse, html, json, re, sys
 ROOT=Path(__file__).resolve().parent
 SOURCE=ROOT/'data/anki-snapshot.json'
+BANLIST=ROOT/'banlist.txt'
+
+def read_banlist():
+    """Read exact entries to hide, one per line; blank lines and comments are ignored."""
+    if not BANLIST.exists():
+        return set()
+    return {
+        line.strip()
+        for line in BANLIST.read_text(encoding='utf-8-sig').splitlines()
+        if line.strip() and not line.lstrip().startswith('#')
+    }
 
 def refresh():
     """Capture current notes through AnkiConnect without modifying the collection."""
@@ -35,14 +46,19 @@ def build():
         raise FileNotFoundError('No captured snapshot. Run python3 build_page.py --refresh with Anki open.')
     baseline=json.loads(SOURCE.read_text())
     notes=baseline['notes']
+    banned=read_banlist()
     nodes={}; excluded=[]
     for nid,n in notes.items():
         d=fields(n['fields'])
         text=d['hanzi']
+        if text in banned:
+            continue
         variants=re.split(r'\s*/\s*',text)
         if text=='没（有）': variants=['没','没有']
         if text=='绘画 (画)': variants=['绘画','画']
         for i,w in enumerate(variants):
+            if w in banned:
+                continue
             if not re.fullmatch(r'[\u3400-\u9fff]+',w):
                 excluded.append({'text':w,'reason':'Sentence, exercise, numeric slang, or non-Hanzi text'})
                 continue
@@ -68,7 +84,7 @@ def build():
     out=dict(nodes=list(nodes.values()),edges=edges,meta=dict(noteCount=len(notes),source=label,capturedAt=baseline['capturedAt'],live=False,excludedCount=len(excluded),excluded=excluded))
     text=json.dumps(out,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     (ROOT/'dist/data.js').write_text('window.HANZI_DATA='+text+';\n')
-    print(f'{len(notes)} notes → {len(nodes)} nodes, {len(edges)} links; {len(excluded)} non-vocabulary entries excluded')
+    print(f'{len(notes)} notes → {len(nodes)} nodes, {len(edges)} links; {len(excluded)} non-vocabulary entries excluded; {len(banned)} banlist entries loaded')
     return out
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
