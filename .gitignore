@@ -1,0 +1,19 @@
+# Local workspace settings and reference originals
+/.agents/
+/.aws/
+/.codex/
+/presentations-chinese1/
+/zzz/
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local secrets and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+*~
