@@ -1,0 +1,13 @@
+# Personal exports, audio, backups, and generated import files
+/data/
+/txt/
+/backups/
+/chinese_fronts.txt
+/chinese_front_back.tsv
+/chinese_decks.tsv
+
+# Python environment and caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
