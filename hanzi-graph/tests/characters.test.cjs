@@ -30,7 +30,12 @@ vm.runInContext(readFileSync(path.join(root,'data.js'),'utf8'), context);
 vm.runInContext(readFileSync(path.join(root,'pinyin.js'),'utf8'), context);
 vm.runInContext(readFileSync(path.join(root,'characters.js'),'utf8'), context);
 const change=(id,value)=>{element(id).value=value;element(id).listeners.change();};
-assert.match(element('character-summary').html,/亻 · 也/);
+assert.match(element('character-summary').html,/component-symbol" lang="zh">亻/);
+assert.match(element('character-summary').html,/component-symbol" lang="zh">也/);
+assert.doesNotMatch(element('character-summary').html,/Direct parts:|<strong>Left–right/);
+assert.match(element('character-summary').html,/No sound component is identified/);
+assert.match(element('character-results').html,/class="shape-score">\d+\.\d<\/span>/);
+assert.doesNotMatch(element('character-results').html,/#1 closest|<small>to /);
 change('character-mode','parts');
 change('character-part','也');
 assert.match(element('character-results').html,/data-character="她"/);
@@ -54,8 +59,17 @@ function select(id) {
   document.click({target:{closest(selector){return selector==='[data-character]'?{dataset:{character:id}}:null;}}});
 }
 select('鸡');
-assert.match(element('character-summary').html,/⿰ = 又 \+ 鸟/);
+assert.match(element('character-summary').html,/component-symbol" lang="zh">又/);
+assert.match(element('character-summary').html,/component-symbol" lang="zh">鸟/);
 assert.doesNotMatch(element('character-summary').html,/Inside a word|No standalone/);
+select('妈');
+assert.match(element('character-summary').html,/Meaning clue<\/span><span class="component-symbol" lang="zh">女/);
+assert.match(element('character-summary').html,/Sound clue<\/span><span class="component-symbol" lang="zh">马/);
+assert.match(element('character-summary').html,/mǎ/);
+select('水');
+assert.match(element('character-summary').html,/PICTURE ORIGIN/);
+assert.match(element('character-summary').html,/<details class="shape-breakdown">/);
+assert.doesNotMatch(element('character-summary').html,/Direct parts:|component-tile|Sound clue/);
 element('sound-tab').listeners.click();
 assert.equal(element('sound-tab').attrs['aria-pressed'],'true');
 assert.equal(element('mode-control').hidden,true);
@@ -115,7 +129,7 @@ for (const tab of ['characters', 'sound']) {
     const results = [...element('character-results').html.matchAll(/data-character="([^"]+)"/g)].map(m=>m[1]);
     assert.ok(!results.includes(id), `${tab}: ${id} must not appear among its own neighbors`);
     assert.ok(results.length<=6);
-    if(results.length) assert.match(element('character-results').html,/#1 closest/);
+    if(results.length) assert.match(element('character-results').html,/class="shape-score">\d+\.\d<\/span>/);
   }
 }
 // Overview shuffles on load, filters all decks, and persists alternating marks.

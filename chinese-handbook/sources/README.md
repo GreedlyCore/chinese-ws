@@ -181,3 +181,16 @@ The matching exception tags continue the existing numbering:
 |---|---|
 | E8 | 贵姓 honors the person addressed; answer 我姓, not 我贵姓 |
 | E9 | 一 may be read yāo in room and telephone codes |
+
+## Practice quizzes and combined examples — November 12, 2026
+
+Added Chapter 2-style Practice Quiz and Combined Examples sections to Chapters
+3 and 4. The former Practice and Answer Key sections remain intact as Lesson
+Exercises and Answer Key, with their original labels preserved. Each new quiz
+has eight mixed tasks and a four-row paired answer table. Each Combined
+Examples section has six original integrated examples with tone-colored
+pinyin and English, using the chapter’s scope and earlier vocabulary.
+Chapter 3 reviews descriptions, degree, existence/location, distance, questions,
+and negation. Chapter 4 reviews introductions, quantities, teaching, location
+of actions, companions/purpose, room codes, and routines. These are editorial
+review material rather than additional lecture transcriptions.

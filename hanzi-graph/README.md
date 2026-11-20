@@ -103,6 +103,14 @@ Decompositions display as `⿰ = 又 + 鸟`; nested groups retain their layout s
 and parentheses. Run the interaction checks with
 `node tests/characters.test.cjs` from this folder.
 
+The selected character has a larger component panel alongside its reading and
+meaning. Parts show dictionary readings and meanings, with meaning/sound clues
+only where the Make Me a Hanzi origin annotation identifies those roles.
+Meaning-based explanations do not imply a sound clue. Picture-based characters
+such as 水 show their origin first, with the technical IDS under **View shape
+breakdown**. Shape-ranking cards show only the numeric score; the bold results
+heading identifies the comparison character and ordering.
+
 ## Overview tab
 
 Overview shows every vocabulary entry from all allowed subdecks in a scrollable

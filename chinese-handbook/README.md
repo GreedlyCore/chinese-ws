@@ -68,3 +68,11 @@ its missing answers are not invented.
 
 The Anki reference uses local exports dated November 8, 2026; live collection
 access was unavailable. No Anki notes, media, or scheduling data were changed.
+
+## Chapter review sections
+
+Chapters 3 and 4 retain their lesson exercises and answers and now also end
+with a Practice Quiz and Combined Examples, matching Chapter 2: eight mixed
+grammar questions with a compact answer table, followed by six integrated
+examples with tone-colored pinyin and English translations. The examples
+reuse each chapter’s vocabulary and previously taught words.

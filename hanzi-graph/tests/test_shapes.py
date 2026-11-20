@@ -45,6 +45,10 @@ class ShapesTest(unittest.TestCase):
             self.assertTrue(info['meaning'], c)
             self.assertTrue(info['readings'], c)
         self.assertIn('chicken', data['characterInfo']['鸡']['meaning'].lower())
+        self.assertEqual(data['characterInfo']['妈']['etymology']['phonetic'], '马')
+        self.assertEqual(data['characterInfo']['水']['etymology']['type'], 'pictographic')
+        self.assertEqual(data['componentInfo']['亻']['pinyin'], 'rén')
+        self.assertEqual(data['componentInfo']['马']['pinyin'], 'mǎ')
 
     def test_portable_bundle(self):
         page = (ROOT/'Hanzi-Words.html').read_text()
