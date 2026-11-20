@@ -126,3 +126,5 @@ function applyTheme(dark,save=false){
 applyTheme(document.documentElement.dataset.theme==='dark');
 $('theme-toggle').addEventListener('click',()=>{applyTheme(document.documentElement.dataset.theme!=='dark',true);draw();});
 library();detail();draw();
+// Narrow bridge used by the character comparison tab.
+window.exploreWordCharacter = choose;

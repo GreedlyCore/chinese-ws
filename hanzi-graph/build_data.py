@@ -3,19 +3,32 @@ from pathlib import Path
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import argparse, html, json, re, sys
+from shape_data import character_shapes
 ROOT=Path(__file__).resolve().parent
 SOURCE=ROOT/'data/anki-snapshot.json'
 BANLIST=ROOT/'banlist.txt'
 
 def read_banlist():
-    """Read exact entries to hide, one per line; blank lines and comments are ignored."""
+    """Read exact Hanzi entries and deck: paths, ignoring blank/comment lines."""
     if not BANLIST.exists():
-        return set()
-    return {
+        return set(), set()
+    lines = {
         line.strip()
         for line in BANLIST.read_text(encoding='utf-8-sig').splitlines()
         if line.strip() and not line.lstrip().startswith('#')
     }
+    decks = {line[5:].strip() for line in lines if line.startswith('deck:')}
+    if '' in decks:
+        raise ValueError('A deck: banlist rule must include a deck name or path')
+    return {line for line in lines if not line.startswith('deck:')}, decks
+
+def deck_is_banned(deck, rules, root='Chinese'):
+    """Match a full/root-relative path and its descendants at :: boundaries."""
+    for rule in rules:
+        full = rule if rule == root or rule.startswith(root+'::') else root+'::'+rule
+        if deck == full or deck.startswith(full+'::'):
+            return True
+    return False
 
 def refresh():
     """Capture current notes through AnkiConnect without modifying the collection."""
@@ -46,9 +59,16 @@ def build():
         raise FileNotFoundError('No captured snapshot. Run python3 build_page.py --refresh with Anki open.')
     baseline=json.loads(SOURCE.read_text())
     notes=baseline['notes']
-    banned=read_banlist()
+    banned, banned_decks=read_banlist()
+    hidden_deck_notes=0
+    hidden_deck_cards=0
     nodes={}; excluded=[]
     for nid,n in notes.items():
+        cards=[c for c in n['cards'] if not deck_is_banned(c['deck'], banned_decks, baseline.get('root','Chinese'))]
+        hidden_deck_cards += len(n['cards'])-len(cards)
+        if not cards:
+            hidden_deck_notes += 1
+            continue
         d=fields(n['fields'])
         text=d['hanzi']
         if text in banned:
@@ -67,7 +87,7 @@ def build():
                 py=['huì huà','huà'] if text=='绘画 (画)' else re.split(r'\s*/\s*',d.get('pinyin',''))
                 if len(py)==len(variants):node['pinyin']=py[i]
                 else:node['pinyin']=d.get('pinyin','')+' (shared card)'
-            node['decks']=sorted(set(node['decks']+[c['deck'].removeprefix('Chinese::') for c in n['cards']]))
+            node['decks']=sorted(set(node['decks']+[c['deck'].removeprefix('Chinese::') for c in cards]))
             node['noteIds']=sorted(set(node['noteIds']+[nid]))
     for w in list(nodes):
         for c in w:
@@ -82,9 +102,30 @@ def build():
     captured=datetime.fromisoformat(baseline['capturedAt']).astimezone(ZoneInfo('Asia/Shanghai'))
     label=f'Anki snapshot · {captured:%d %b %Y %H:%M} Shanghai · offline'
     out=dict(nodes=list(nodes.values()),edges=edges,meta=dict(noteCount=len(notes),source=label,capturedAt=baseline['capturedAt'],live=False,excludedCount=len(excluded),excluded=excluded))
+    out['meta'].update(hiddenDeckNoteCount=hidden_deck_notes, hiddenDeckCardCount=hidden_deck_cards)
+    out['shapes'] = character_shapes(out['nodes'], ROOT/'data/ids.txt')
+    dictionary = {entry['character']: entry for entry in
+                  map(json.loads, (ROOT/'data/dictionary.txt').read_text().splitlines())}
+    out['characterInfo'] = {}
+    for node in out['nodes']:
+        if len(node['id']) != 1:
+            continue
+        entry = dictionary.get(node['id'], {})
+        readings = entry.get('pinyin', [])
+        out['characterInfo'][node['id']] = dict(
+            pinyin=node['pinyin'] or ' / '.join(readings),
+            meaning=entry.get('definition', '') if node['component'] else node['meaning'],
+            readings=readings, etymology=entry.get('etymology', {}))
+    # Include dictionary information for shape parts even without vocabulary cards.
+    component_chars = set(''.join(s['ids'] for s in out['shapes'].values()))
+    out['componentInfo'] = {
+        c: dict(pinyin=' / '.join(dictionary[c].get('pinyin', [])),
+                meaning=dictionary[c].get('definition', ''))
+        for c in sorted(component_chars) if c in dictionary
+    }
     text=json.dumps(out,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     (ROOT/'dist/data.js').write_text('window.HANZI_DATA='+text+';\n')
-    print(f'{len(notes)} notes → {len(nodes)} nodes, {len(edges)} links; {len(excluded)} non-vocabulary entries excluded; {len(banned)} banlist entries loaded')
+    print(f'{len(notes)} snapshot notes → {len(nodes)} nodes, {len(edges)} links; {len(excluded)} non-vocabulary entries excluded; {len(banned)} entry and {len(banned_decks)} deck rules loaded; {hidden_deck_notes} notes / {hidden_deck_cards} cards excluded by deck')
     return out
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

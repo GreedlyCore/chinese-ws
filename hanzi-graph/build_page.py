@@ -1,6 +1,6 @@
 """Rebuild data and create a portable offline HTML file. No dependencies."""
 from pathlib import Path
-import argparse, re
+import argparse, re, base64
 from build_data import build, refresh
 
 ROOT = Path(__file__).resolve().parent
@@ -12,6 +12,10 @@ if args.refresh:
 build()
 dist = ROOT / 'dist'
 page = (dist / 'index.html').read_text()
+for license_name in ('IDS-LICENSE.txt', 'DICTIONARY-LICENSE.txt', 'DICTIONARY-GPL.txt'):
+    license_data = base64.b64encode((dist/license_name).read_bytes()).decode('ascii')
+    page = page.replace('href="' + license_name + '"',
+                        'href="data:text/plain;base64,' + license_data + '" download="' + license_name + '"')
 page = page.replace('<link rel="stylesheet" href="style.css">', '<style>' + (dist / 'style.css').read_text() + '</style>')
 # Inline scripts retain document order and run once the body has been parsed.
 scripts = []
