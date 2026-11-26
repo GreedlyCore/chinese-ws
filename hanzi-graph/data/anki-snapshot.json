@@ -1,7 +1,7 @@
 {
   "profile": "User 1",
   "root": "Chinese",
-  "capturedAt": "2026-11-20T06:42:50.775275+00:00",
+  "capturedAt": "2026-11-26T11:00:09.182558+00:00",
   "notes": {
     "1791987156595": {
       "model": "Basic",
@@ -135,7 +135,7 @@
       "model": "Basic",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">蛋</div>",
-        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">dàn</span></div><br><div style=\"font-size: 22px; text-align: center;\">Egg</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">dàn</span></div><br><div style=\"font-size: 22px; text-align: center;\">Egg</div><br>例: 鸡蛋 — chicken egg",
         "ChineseAudio": "蛋 [sound:ankihelper_zh_a033b7021e44057f56595b20.mp3]"
       },
       "tags": [],
@@ -3209,7 +3209,7 @@
       "model": "Basic",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">漂亮</div>",
-        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">piào</span><span style=\"color: #666666;\">liang</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Pretty; beautiful</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 漂 + 亮 = pretty + bright<br>In 漂亮, 亮 usually has a neutral tone (liang); on its own it is liàng.</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">piào</span><span style=\"color: #666666;\">liang</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Pretty; beautiful</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 漂 + 亮 = pretty + bright</div>",
         "ChineseAudio": "漂亮 [sound:ankihelper_zh_f9559292231c2bca62b919d0.mp3]"
       },
       "tags": [],
@@ -3817,7 +3817,7 @@
       "model": "Basic",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">暖和</div> ",
-        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">nuǎn</span> <span style=\"color: #666666;\">huo</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Warm</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 暖 + 和 = warm + mild / harmonious<br>和 has a neutral tone in this word.</div>",
+        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">nuǎn</span> <span style=\"color: #666666;\">huo</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Warm</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 暖 + 和 = warm + mild / harmonious</div>",
         "ChineseAudio": "暖和 [sound:ankihelper_zh_679f46525838fc0f93b7a950.mp3]"
       },
       "tags": [],
@@ -3833,7 +3833,7 @@
       "model": "Basic",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">凉快</div> ",
-        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">liáng</span> <span style=\"color: #666666;\">kuai</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Cool; pleasantly cool</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 凉 + 快 = cool + pleasant / comfortable<br>快 has a neutral tone in this word.</div>",
+        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">liáng</span> <span style=\"color: #666666;\">kuai</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Cool; pleasantly cool</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 凉 + 快 = cool + pleasant / comfortable</div>",
         "ChineseAudio": "凉快 [sound:ankihelper_zh_cbfaa3404610478eda124cee.mp3]"
       },
       "tags": [],
@@ -4445,7 +4445,7 @@
       "model": "Basic (and reversed card)",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">不错</div> ",
-        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">bú</span><span style=\"color: #7b1fa2;\">cuò</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Not bad; pretty good</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 不 + 错 = not + wrong<br>不 changes to bú before a fourth tone.<br>例: 这个不错。 — This is pretty good.</div>",
+        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">bú</span><span style=\"color: #7b1fa2;\">cuò</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Not bad; pretty good</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 不 + 错 = not + wrong<br>例: 这个不错。 — This is pretty good.</div>",
         "ChineseAudio": "不错 [sound:ankihelper_zh_9a0e6330b2946f3a0897779f.mp3]"
       },
       "tags": [],
@@ -4466,7 +4466,7 @@
       "model": "Basic (and reversed card)",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">头发</div> ",
-        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">tóu</span><span style=\"color: #666666;\">fa</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Hair (on the head)</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 头 + 发 = head + hair<br>发 has a neutral tone here.<br>例: 她的头发很长。 — Her hair is long.</div>",
+        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">tóu</span><span style=\"color: #666666;\">fa</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Hair (on the head)</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 头 + 发 = head + hair<br>例: 她的头发很长。 — Her hair is long.</div>",
         "ChineseAudio": "头发 [sound:ankihelper_zh_b9a641bef69442af4eeb8351.mp3]"
       },
       "tags": [],
@@ -4508,7 +4508,7 @@
       "model": "Basic (and reversed card)",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">眼睛</div> ",
-        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">yǎn</span><span style=\"color: #666666;\">jing</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Eye; eyes</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 眼 + 睛 = eye + eye<br>睛 has a neutral tone here.<br>例: 她的眼睛很大。 — Her eyes are big.</div>",
+        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">yǎn</span><span style=\"color: #666666;\">jing</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Eye; eyes</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 眼 + 睛 = eye + eye<br>例: 她的眼睛很大。 — Her eyes are big.</div>",
         "ChineseAudio": "眼睛 [sound:ankihelper_zh_0759866f88ae6aea68761438.mp3]"
       },
       "tags": [],
@@ -4529,7 +4529,7 @@
       "model": "Basic (and reversed card)",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">个子</div> ",
-        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">gè</span><span style=\"color: #666666;\">zi</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Height; stature (of a person)</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 个 + 子 = individual + noun suffix<br>Refers to physical height; 子 has a neutral tone.<br>例: 他个子很高。 — He's tall.</div>",
+        "Back": " <div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">gè</span><span style=\"color: #666666;\">zi</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Height; stature (of a person)</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 个 + 子 = individual + noun suffix<br>Refers to physical height.<br>例: 他个子很高。 — He's tall.</div>",
         "ChineseAudio": "个子 [sound:ankihelper_zh_a0df060ee4bba7e6034daf9e.mp3]"
       },
       "tags": [],
@@ -4762,7 +4762,7 @@
       "model": "Basic",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">不是</div>",
-        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">bú</span><span style=\"color: #7b1fa2;\">shì</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">No; that's not so</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 不 + 是 = not + be / is<br>Negates 是. 不 changes to bú before fourth-tone 是.</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">bú</span><span style=\"color: #7b1fa2;\">shì</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">No; that's not so</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 不 + 是 = not + be / is<br>Negates 是.</div>",
         "ChineseAudio": "不是 [sound:ankihelper_zh_702279e63e3dacdff46283b5.mp3]"
       },
       "tags": [],
@@ -5837,7 +5837,7 @@
       "model": "Basic",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">休息</div>",
-        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #d32f2f;\">xiū</span><span style=\"color: #666666;\">xi</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">To rest</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: Second syllable is unstressed.<br>例: 我在宿舍休息。<br>Wǒ zài sù shè xiū xi. — I rest in the dormitory.</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #d32f2f;\">xiū</span><span style=\"color: #666666;\">xi</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">To rest</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">例: 我在宿舍休息。<br>Wǒ zài sù shè xiū xi. — I rest in the dormitory.</div>",
         "ChineseAudio": "休息 [sound:ankihelper_zh_a20f092d898cce36549fc322.mp3]"
       },
       "tags": [],
@@ -5885,7 +5885,7 @@
       "model": "Basic",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">一起</div>",
-        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">yì</span><span style=\"color: #1976d2;\">qǐ</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Together</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: Put 一起 before the shared action; 一 changes to yì before third-tone 起.<br>例: 我们一起学习汉语。<br>Wǒ men yì qǐ xué xí hàn yǔ. — We study Chinese together.</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">yì</span><span style=\"color: #1976d2;\">qǐ</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Together</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: Put 一起 before the shared action.<br>例: 我们一起学习汉语。<br>Wǒ men yì qǐ xué xí hàn yǔ. — We study Chinese together.</div>",
         "ChineseAudio": "一起 [sound:ankihelper_zh_dbcacaa8964cc12ed60b8b60.mp3]"
       },
       "tags": [],
@@ -5949,7 +5949,7 @@
       "model": "Basic",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">上午</div>",
-        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">shàng</span><span style=\"color: #1976d2;\">wǔ</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Morning (before noon)</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 上 + 午 = earlier / before + noon<br>例: 我上午在学校。<br>Wǒ shàng wǔ zài xué xiào. — I am at school in the morning.</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">shàng</span><span style=\"color: #1976d2;\">wǔ</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Morning (before noon)</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 上 + 午 = earlier / before + noon<br>例: 我上午在学校。<br>Wǒ shàng wǔ zài xué xiào. — I am at school in the morning.<br>上午九点 — 9 a.m. (点 = o’clock)</div>",
         "ChineseAudio": "上午 [sound:ankihelper_zh_501e05d3a18931aa42450206.mp3]"
       },
       "tags": [],
@@ -6093,7 +6093,7 @@
       "model": "Basic",
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">喜欢</div>",
-        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">xǐ</span><span style=\"color: #666666;\">huan</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">To like</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 欢 is unstressed in this word.<br>例: 我喜欢喝茶。<br>Wǒ xǐ huan hē chá. — I like drinking tea.</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">xǐ</span><span style=\"color: #666666;\">huan</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">To like</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">例: 我喜欢喝茶。<br>Wǒ xǐ huan hē chá. — I like drinking tea.</div>",
         "ChineseAudio": "喜欢 [sound:ankihelper_zh_43766eac26df963c09683e1b.mp3]"
       },
       "tags": [],
@@ -6296,7 +6296,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">差</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">chà</span></div><br><div style=\"font-size: 22px; text-align: center;\">Poor; bad (quality)</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: Pinduoduo post-purchase rating: ★☆☆☆☆ = 1/5 stars.<br>Pronounced chà when describing poor quality.</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "差 [sound:ankihelper_zh_66c3ce0a58612720a0239c75.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6312,7 +6312,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">较差</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">jiào</span><span style=\"color: #7b1fa2;\">chà</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Rather poor; below average</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 较 + 差 = comparatively + poor<br>Pinduoduo post-purchase rating: ★★☆☆☆ = 2/5 stars.</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "较差 [sound:ankihelper_zh_bb576d262b4c1b10b9d43931.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6328,7 +6328,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">一般</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #d32f2f;\">yī</span><span style=\"color: #d32f2f;\">bān</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Average; so-so</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: Pinduoduo post-purchase rating: ★★★☆☆ = 3/5 stars.</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "一般 [sound:ankihelper_zh_efececfd51ad3f2de288b510.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6344,7 +6344,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">外国</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">wài</span><span style=\"color: #388e3c;\">guó</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Foreign country; foreign</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 外 + 国 = outside + country<br>Example: 北京外国语大学 — Beijing Foreign Studies University.<br>In this name, 外国语 means foreign languages.</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "外国 [sound:ankihelper_zh_959c43345255ea88998e9eaf.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6360,7 +6360,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">开业</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #d32f2f;\">kāi</span><span style=\"color: #7b1fa2;\">yè</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Open for business; start trading</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 开 + 业 = open + business<br>Example: 新店开业 — New store opening.<br>Seen on a Luckin Coffee opening poster.</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "开业 [sound:ankihelper_zh_a6110a1a9f90cd31cf451b14.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6376,7 +6376,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">乌苏啤酒</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #d32f2f;\">Wū</span><span style=\"color: #d32f2f;\">sū</span><span style=\"color: #388e3c;\">pí</span><span style=\"color: #1976d2;\">jiǔ</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Chinese beer brand</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 啤酒 = beer</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "乌苏啤酒 [sound:ankihelper_zh_c125dc073f3f9f8e83cdd1f4.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6392,7 +6392,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">青岛啤酒</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #d32f2f;\">Qīng</span><span style=\"color: #1976d2;\">dǎo</span><span style=\"color: #388e3c;\">pí</span><span style=\"color: #1976d2;\">jiǔ</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Chinese beer brand, Shandong province (label: Tsingtao)</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 啤酒 = beer</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "青岛啤酒 [sound:ankihelper_zh_1179fa71b104ee13302244dc.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6408,7 +6408,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">燕京啤酒</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #d32f2f;\">Yān</span><span style=\"color: #d32f2f;\">jīng</span><span style=\"color: #388e3c;\">pí</span><span style=\"color: #1976d2;\">jiǔ</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Chinese beer brand, Beijing</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 啤酒 = beer<br>Founded in 1980 in the Shunyi District of Beijing.</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "燕京啤酒 [sound:ankihelper_zh_27074d598d0d03450f5f6808.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6424,7 +6424,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">蓝靛厂</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">Lán</span><span style=\"color: #7b1fa2;\">diàn</span><span style=\"color: #1976d2;\">chǎng</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Place name</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 厂 = factory</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "蓝靛厂 [sound:ankihelper_zh_d56b5d8db1d29b978718f454.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6440,7 +6440,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">可以</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">kě</span><span style=\"color: #1976d2;\">yǐ</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Can; may</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: Used before a verb for permission or possibility.</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "可以 [sound:ankihelper_zh_bdee2fe1e38bab194b8aa398.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6456,7 +6456,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">海淀</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">Hǎi</span><span style=\"color: #7b1fa2;\">diàn</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Haidian District, Beijing</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 北京的一个区 = a district of Beijing</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "海淀 [sound:ankihelper_zh_afffb1a0667ea50489a5fbca.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6472,7 +6472,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">长江</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">Cháng</span><span style=\"color: #d32f2f;\">jiāng</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Yangtze River</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 长 + 江 = long + river</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "长江 [sound:ankihelper_zh_944adbad68f7557f5948e843.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6488,7 +6488,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">冰</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #d32f2f;\">bīng</span></div><br><div style=\"font-size: 22px; text-align: center;\">Ice</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 冰淇淋 = ice cream; 冰场 = ice rink.<br>冰 means ice in both words.</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "冰 [sound:ankihelper_zh_25b85ea4ed805c97abf7c684.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6504,7 +6504,7 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">招商银行</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #d32f2f;\">Zhāo</span> <span style=\"color: #d32f2f;\">shāng</span> <span style=\"color: #388e3c;\">yín</span> <span style=\"color: #388e3c;\">háng</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">China Merchants Bank (CMB)</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 招商 + 银行 = attract business + bank<br>行 is pronounced háng in 银行.</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "招商银行 [sound:ankihelper_zh_76ade1dfe4cf3c295f1b7636.mp3]"
       },
       "tags": [],
       "cards": [
@@ -6520,13 +6520,349 @@
       "fields": {
         "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">解释</div>",
         "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">jiě</span> <span style=\"color: #7b1fa2;\">shì</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">to explain; explanation</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: General word for “explain”: use whenever you want to make something clear.<br>It does not mean “anytime.”</div>",
-        "ChineseAudio": ""
+        "ChineseAudio": "解释 [sound:ankihelper_zh_1a861b8339097662e736880a.mp3]"
       },
       "tags": [],
       "cards": [
         {
           "id": "1794890822266",
           "deck": "Chinese",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157465859": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">北京外国语大学</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">Běi</span><span style=\"color: #d32f2f;\">jīng</span><span style=\"color: #7b1fa2;\">wài</span><span style=\"color: #388e3c;\">guó</span><span style=\"color: #1976d2;\">yǔ</span><span style=\"color: #7b1fa2;\">dà</span><span style=\"color: #388e3c;\">xué</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">University specializing in foreign languages, Beijing</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 北京 + 外国语 + 大学 = Beijing + foreign languages + university.<br>Short name: 北外.</div>",
+        "ChineseAudio": "北京外国语大学 [sound:ankihelper_zh_6d5394f7b51b977e9c1ab3f1.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157465860",
+          "deck": "Chinese::Public-place-namedropping",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157751281": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">氵 → 水</div>",
+        "Back": "<div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Water</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">氵 = water component<br>汤 (<span style=\"color: #d32f2f;\">tāng</span>, soup); 啤酒 (<span style=\"color: #388e3c;\">pí</span> <span style=\"color: #1976d2;\">jiǔ</span>, beer); 渴 (<span style=\"color: #1976d2;\">kě</span>, thirsty)</div>",
+        "ChineseAudio": "水 [sound:ankihelper_zh_c0869da420dc7519722cc243.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157751281",
+          "deck": "Chinese::Radicals",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157751581": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">扌 → 手</div>",
+        "Back": "<div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Hand</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">扌 = hand component<br>换 (<span style=\"color: #7b1fa2;\">huàn</span>, change; exchange); 挺 (<span style=\"color: #1976d2;\">tǐng</span>, quite; rather); 招商银行 (<span style=\"color: #d32f2f;\">Zhāo</span> <span style=\"color: #d32f2f;\">shāng</span> <span style=\"color: #388e3c;\">yín</span> <span style=\"color: #388e3c;\">háng</span>, bank)</div>",
+        "ChineseAudio": "手 [sound:ankihelper_zh_8f99e9d648417873c9dc0854.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157751581",
+          "deck": "Chinese::Radicals",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157751883": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">忄 → 心</div>",
+        "Back": "<div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Heart; mind</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">忄 = heart/mind component<br>您 (<span style=\"color: #388e3c;\">nín</span>, you, polite); 他很忙 (<span style=\"color: #d32f2f;\">tā</span> <span style=\"color: #1976d2;\">hěn</span> <span style=\"color: #388e3c;\">máng</span>, he is very busy); 休息 (<span style=\"color: #d32f2f;\">xiū</span> <span style=\"color: #666666;\">xi</span>, to rest)</div>",
+        "ChineseAudio": "心 [sound:ankihelper_zh_702e60fcea37d3546832144e.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157751883",
+          "deck": "Chinese::Radicals",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157752181": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">亻 → 人</div>",
+        "Back": "<div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Person; people</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">亻 = person component<br>你 (<span style=\"color: #1976d2;\">nǐ</span>, you); 他 (<span style=\"color: #d32f2f;\">tā</span>, he); 休息 (<span style=\"color: #d32f2f;\">xiū</span> <span style=\"color: #666666;\">xi</span>, to rest)</div>",
+        "ChineseAudio": "人 [sound:ankihelper_zh_bd9b1f303ee0f6ede65ce588.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157752181",
+          "deck": "Chinese::Radicals",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157752481": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">口</div>",
+        "Back": "<div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Mouth</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">口 = mouth component<br>吃 (<span style=\"color: #d32f2f;\">chī</span>, eat); 喝 (<span style=\"color: #d32f2f;\">hē</span>, drink); 叫 (<span style=\"color: #7b1fa2;\">jiào</span>, call)</div>",
+        "ChineseAudio": "口 [sound:ankihelper_zh_4bb0d4eb02382de2abf44abb.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157752481",
+          "deck": "Chinese::Radicals",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157752781": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">木</div>",
+        "Back": "<div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Tree; wood</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">木 = tree/wood component<br>杯 (<span style=\"color: #d32f2f;\">bēi</span>, cup; glass); 楼 (<span style=\"color: #388e3c;\">lóu</span>, building; floor); 学校 (<span style=\"color: #388e3c;\">xué</span> <span style=\"color: #7b1fa2;\">xiào</span>, school)</div>",
+        "ChineseAudio": "木 [sound:ankihelper_zh_feb521d434da7ac7eca914c9.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157752781",
+          "deck": "Chinese::Radicals",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157753082": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">讠 → 言</div>",
+        "Back": "<div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Speech; words</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">讠 = speech component<br>说 (<span style=\"color: #d32f2f;\">shuō</span>, speak); 汉语 (<span style=\"color: #7b1fa2;\">Hàn</span> <span style=\"color: #1976d2;\">yǔ</span>, Chinese language); 电话 (<span style=\"color: #7b1fa2;\">diàn</span> <span style=\"color: #7b1fa2;\">huà</span>, telephone)</div>",
+        "ChineseAudio": "言 [sound:ankihelper_zh_4bb8673b6e8bf97e3a904a21.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157753082",
+          "deck": "Chinese::Radicals",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157753409": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">女</div>",
+        "Back": "<div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Woman; female</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">女 = woman/female component<br>妈妈 (<span style=\"color: #d32f2f;\">mā</span> <span style=\"color: #666666;\">ma</span>, mom); 姐姐 (<span style=\"color: #1976d2;\">jiě</span> <span style=\"color: #666666;\">jie</span>, older sister); 女朋友 (<span style=\"color: #1976d2;\">nǚ</span> <span style=\"color: #388e3c;\">péng</span> <span style=\"color: #666666;\">you</span>, girlfriend)</div>",
+        "ChineseAudio": "女 [sound:ankihelper_zh_e8389b59f0e6db2f98b4ad65.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157753409",
+          "deck": "Chinese::Radicals",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157753706": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">日</div>",
+        "Back": "<div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Sun; day</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">日 = sun/day component<br>晴天 (<span style=\"color: #388e3c;\">qíng</span> <span style=\"color: #d32f2f;\">tiān</span>, sunny day); 暖和 (<span style=\"color: #1976d2;\">nuǎn</span> <span style=\"color: #666666;\">huo</span>, warm); 早上好 (<span style=\"color: #1976d2;\">zǎo</span> <span style=\"color: #666666;\">shang</span> <span style=\"color: #1976d2;\">hǎo</span>, good morning)</div>",
+        "ChineseAudio": "日 [sound:ankihelper_zh_3dd7f4061da43ac87aab2f1d.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157753706",
+          "deck": "Chinese::Radicals",
+          "ord": 0
+        }
+      ]
+    },
+    "1795157754005": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">月</div>",
+        "Back": "<div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Moon; month</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">月 = moon/month; the similar body-part component comes from 肉 (flesh)<br>月亮 (<span style=\"color: #7b1fa2;\">yuè</span> <span style=\"color: #666666;\">liang</span>, moon); 聪明 (<span style=\"color: #d32f2f;\">cōng</span> <span style=\"color: #666666;\">ming</span>, clever); 阴天 (<span style=\"color: #d32f2f;\">yīn</span> <span style=\"color: #d32f2f;\">tiān</span>, overcast day)</div>",
+        "ChineseAudio": "月 [sound:ankihelper_zh_1de579c682b9040c2149172b.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795157754006",
+          "deck": "Chinese::Radicals",
+          "ord": 0
+        }
+      ]
+    },
+    "1795361602591": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">北海公园</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">Běi</span><span style=\"color: #1976d2;\">hǎi</span><span style=\"color: #d32f2f;\">gōng</span><span style=\"color: #388e3c;\">yuán</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Historic lakeside park in central Beijing</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 北海 + 公园 = northern lake + park&lt;br&gt;Known for its large lake, White Dagoba, and former imperial gardens.</div>",
+        "ChineseAudio": "北海公园 [sound:ankihelper_zh_4f45dd8e5dc9cd1d7a2a0190.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795361602591",
+          "deck": "Chinese::Public-place-namedropping",
+          "ord": 0
+        }
+      ]
+    },
+    "1795361603016": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">胡同</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">hú</span><span style=\"color: #7b1fa2;\">tòng</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Traditional narrow lane in central Beijing</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: Lanes through old residential neighborhoods, often lined with courtyard homes.</div>",
+        "ChineseAudio": "胡同 [sound:ankihelper_zh_45144acf0618e55522651765.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795361603016",
+          "deck": "Chinese::Public-place-namedropping",
+          "ord": 0
+        }
+      ]
+    },
+    "1795361603442": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">四合院</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">sì</span><span style=\"color: #388e3c;\">hé</span><span style=\"color: #7b1fa2;\">yuàn</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Traditional courtyard house in central Beijing</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 四 + 合 + 院 = four + enclose + courtyard&lt;br&gt;Rooms surround a central courtyard.</div>",
+        "ChineseAudio": "四合院 [sound:ankihelper_zh_9ef59a4acc376618063cfb8f.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795361603442",
+          "deck": "Chinese::Public-place-namedropping",
+          "ord": 0
+        }
+      ]
+    },
+    "1795404171075": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">早上</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">zǎo</span><span style=\"color: #666666;\">shang</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Early morning</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 早上好 — Good morning!</div>",
+        "ChineseAudio": "早上 [sound:ankihelper_zh_ce6a9d8f539b85202b944ede.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795404171075",
+          "deck": "Chinese::L8-Which-country-are-you-from?",
+          "ord": 0
+        }
+      ]
+    },
+    "1795404171975": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">晚上</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">wǎn</span><span style=\"color: #666666;\">shang</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Evening, nighttime</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 晚上九点 — 9 p.m. (点 = o’clock)</div>",
+        "ChineseAudio": "晚上 [sound:ankihelper_zh_0c5aa132e0ab4c72923ce36d.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795404171975",
+          "deck": "Chinese::L8-Which-country-are-you-from?",
+          "ord": 0
+        }
+      ]
+    },
+    "1795404172374": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">手机</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">shǒu</span><span style=\"color: #d32f2f;\">jī</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Mobile phone</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 手 + 机 = hand + machine</div>",
+        "ChineseAudio": "手机 [sound:ankihelper_zh_b2325f36f313dcbb01619f99.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795404172374",
+          "deck": "Chinese",
+          "ord": 0
+        }
+      ]
+    },
+    "1795404507448": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">不错哦！</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #388e3c;\">bú</span><span style=\"color: #7b1fa2;\">cuò</span><span style=\"color: #666666;\">o</span></div><br><div style=\"font-size: 22px; text-align: center;\">Pretty good!; Nice!</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 哦 adds a friendly, approving touch to 不错.</div>",
+        "ChineseAudio": "不错哦！ [sound:ankihelper_zh_372c28945368f04ca97801cf.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795404507448",
+          "deck": "Chinese::L7-How-is-your-Health",
+          "ord": 0
+        }
+      ]
+    },
+    "1795666529623": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">热</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #7b1fa2;\">rè</span></div><br><div style=\"font-size: 22px; text-align: center;\">Hot</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 热咖啡 — hot coffee</div>",
+        "ChineseAudio": "热 [sound:ankihelper_zh_de4f3f213b5114a318d85c75.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795666529623",
+          "deck": "Chinese::L8-Which-country-are-you-from?",
+          "ord": 0
+        }
+      ]
+    },
+    "1795666530044": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">冷</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">lěng</span></div><br><div style=\"font-size: 22px; text-align: center;\">Cold</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 冷水 — cold water</div>",
+        "ChineseAudio": "冷 [sound:ankihelper_zh_29c9c96349564d01e6a3a9ec.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795666530044",
+          "deck": "Chinese::L8-Which-country-are-you-from?",
+          "ord": 0
+        }
+      ]
+    },
+    "1795666562299": {
+      "model": "Basic",
+      "fields": {
+        "Front": "<div style=\"font-size: 42px; font-weight: bold; text-align: center;\">美团</div>",
+        "Back": "<div style=\"font-size: 28px; font-weight: bold; text-align: center;\"><span style=\"color: #1976d2;\">měi</span><span style=\"color: #388e3c;\">tuán</span></div><br><div style=\"font-size: 22px; text-align: center; margin-bottom: 8px;\">Food delivery and local services app</div><br><div style=\"font-size: 21px; color: #2e7d32; text-align: center; border-top: 1px solid #cccccc; padding-top: 8px;\">💡: 美 + 团 = beautiful + group</div>",
+        "ChineseAudio": "美团 [sound:ankihelper_zh_efdf56486c9c04c9407e2eb0.mp3]"
+      },
+      "tags": [],
+      "cards": [
+        {
+          "id": "1795666562299",
+          "deck": "Chinese::Public-place-namedropping",
           "ord": 0
         }
       ]
