@@ -6,10 +6,13 @@ This project contains the LaTeX source and a standalone entry point. Build the r
 
 - `main.tex` — LaTeX document entry point
 - `preamble.tex` — page layout, fonts, colors, tables, and callout styles
+- `chapter0-intro.tex` — Chapter 0: Introduction, example markers, exception tags, and MW/Adj abbreviations
 - `chapter1.tex` — Chapter 1: Phonetics
 - `chapter2.tex` — Chapter 2: Sentence Construction, with review of lessons 2–6
 - `chapter3.tex` — Chapter 3: Health, Campus Life, and Questions (lesson 7)
 - `chapter4.tex` — Chapter 4: Introductions, Study, and Daily Routines (lesson 8)
+- `chapter5.tex` — Chapter 5: Culture page, covering six traditional Chinese festivals from a classroom slide
+- `handbook-textbook-prompt-txt.md` — structure and style prompt for future chapters
 - `build/main.pdf` — rendered handbook
 - `sources/` — page-by-page lecture and textbook transcriptions, visual OCR notes, ordered textbook photos, and vocabulary reference
 - `Makefile` — rebuild commands
@@ -76,3 +79,21 @@ with a Practice Quiz and Combined Examples, matching Chapter 2: eight mixed
 grammar questions with a compact answer table, followed by six integrated
 examples with tone-colored pinyin and English translations. The examples
 reuse each chapter’s vocabulary and previously taught words.
+
+## Correct and incorrect example markers
+
+Use `\goodexample{汉字}` (soft green + ✅) and `\badexample{汉字}`
+(soft red + ❌) for examples explicitly recommended or rejected in a correction
+or usage warning. These wrappers replace bold emphasis on the Chinese expression;
+keep pinyin and English outside them so their existing colors remain unchanged.
+Mark the complete Chinese example or just the expression under discussion.
+Both superscripts are fixed 5.5 pt vector symbols raised like footnote markers,
+with no emoji font requirement or added line height. They work for pairs and
+standalone examples. The underlying `\correctexample` / `\incorrectexample`
+commands remain available for the legend and pronunciation-only comparisons.
+Use `{}` after a wrapper before a following English word to retain spacing.
+A cross means unsuitable for the stated meaning or pattern; retain contextual
+qualifications. Ordinary examples and neutral contrasts need no marker.
+Correction exercises show crosses and their corrected answers show checks;
+multiple-choice options stay unmarked so the quiz still works.
+The reader legend and MW/Adj abbreviation guide appear in Chapter 0.

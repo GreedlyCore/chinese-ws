@@ -1,6 +1,7 @@
 % Engine: XeLaTeX
 \usepackage{fontspec}
 \usepackage{xeCJK}
+\usepackage{graphicx}
 \setmainfont{Noto Serif CJK SC}
 \setsansfont{Noto Sans CJK SC}
 \setmonofont{Noto Sans Mono CJK SC}
@@ -8,7 +9,16 @@
 \setCJKsansfont{Noto Sans CJK SC}
 \setCJKmonofont{Noto Sans Mono CJK SC}
 
-\usepackage[a4paper,top=22mm,bottom=21mm,left=22mm,right=22mm,headheight=22pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage[
+  a4paper,
+  top=22mm,
+  bottom=21mm,
+  left=22mm,
+  right=22mm,
+  headheight=22pt,
+  headsep=8mm,
+  footskip=11mm
+]{geometry}
 \usepackage[table]{xcolor}
 \definecolor{navy}{HTML}{17324D}
 \definecolor{teal}{HTML}{167C80}
@@ -30,6 +40,24 @@
 
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
+
+% Muted example text colors; saturated superscripts stay easy to identify.
+\definecolor{exampleCorrect}{HTML}{6D9D80}
+\definecolor{exampleIncorrect}{HTML}{C27F7F}
+% Wrappers apply only to the Chinese expression, never pinyin or English.
+\newcommand{\goodexample}[1]{{\mdseries\textcolor{exampleCorrect}{#1}}\correctexample}
+\newcommand{\badexample}[1]{{\mdseries\textcolor{exampleIncorrect}{#1}}\incorrectexample}
+
+% Compact vector equivalents of ✅ / ❌; fixed size, no emoji-font dependency.
+\newcommand{\correctexample}{\unskip\nobreak\hspace{0.08em}\textsuperscript{%
+  \smash{\tikz[baseline=-0.5ex,x=1pt,y=1pt]{%
+    \fill[green,rounded corners=0.6pt] (0,0) rectangle (5.5,5.5);
+    \draw[white,line width=0.7pt,line cap=round,line join=round]
+      (1.1,2.7)--(2.3,1.5)--(4.5,4.1);}}}}
+\newcommand{\incorrectexample}{\unskip\nobreak\hspace{0.08em}\textsuperscript{%
+  \smash{\tikz[baseline=-0.5ex,x=1pt,y=1pt]{%
+    \draw[red,line width=1.2pt,line cap=round]
+      (0.8,0.8)--(4.7,4.7) (0.8,4.7)--(4.7,0.8);}}}}
 \newtcolorbox{formula}{
   enhanced,breakable,
   colback=paleBlue,colframe=blue!55!white,
@@ -90,8 +118,9 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textcolor{teal}{MANDARIN CHINESE}}
-\fancyhead[R]{\small\textcolor{gray}{\ifnum\value{section}>0 CHAPTER \thesection\else CONTENTS\fi}}
+% Render 🍊 from Noto Color Emoji as an image for XeLaTeX compatibility.
+\fancyhead[L]{\small\textcolor{teal}{\raisebox{-0.15em}{\includegraphics[height=1.1em]{images/header-orange.png}}\, chinese}}
+\fancyhead[R]{\small\textcolor{gray}{\ifnum\value{section}<0 CONTENTS\else CHAPTER \thesection\fi}}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{teal!55}\leaders\hrule height \headrulewidth\hfill}}
