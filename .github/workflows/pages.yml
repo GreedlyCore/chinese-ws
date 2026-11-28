@@ -1,22 +1,19 @@
-name: Deploy Hanzi graph to Pages
-
+name: Deploy Chinese tools to Pages
 on:
   push:
     branches: [main]
     paths:
       - 'hanzi-graph/dist/**'
+      - 'chinese-handbook/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: false
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -24,14 +21,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Upload graph website
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - name: Install Pandoc
+        run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Build handbook
+        run: python3 chinese-handbook/web/build.py
+      - name: Assemble Pages site
+        run: |
+          mkdir -p site
+          cp -a hanzi-graph/dist/. site/
+          cp -a chinese-handbook/web/dist site/handbook
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
-          path: hanzi-graph/dist
-      - name: Deploy to Pages
+          path: site
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4
