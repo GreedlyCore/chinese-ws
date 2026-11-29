@@ -1,6 +1,8 @@
 local color_classes = {
   handbookCheck = "example-check",
   handbookCross = "example-cross",
+  handbookCorrect = "example-correct",
+  handbookIncorrect = "example-incorrect",
   handbookException = "exception-tag",
 }
 for tone = 1, 5 do

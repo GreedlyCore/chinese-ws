@@ -18,8 +18,8 @@ macros=r'''\newcommand{\pysyl}[2]{\textcolor{tone#1}{#2}}
 \newcommand{\graphword}[1]{\textcolor{handbookWord}{#1}}
 \newcommand{\correctexample}{\textsuperscript{\textcolor{handbookCheck}{✓}}}
 \newcommand{\incorrectexample}{\textsuperscript{\textcolor{handbookCross}{×}}}
-\newcommand{\goodexample}[1]{#1\correctexample}
-\newcommand{\badexample}[1]{#1\incorrectexample}
+\newcommand{\goodexample}[1]{\textcolor{handbookCorrect}{#1}\correctexample}
+\newcommand{\badexample}[1]{\textcolor{handbookIncorrect}{#1}\incorrectexample}
 \newcommand{\exceptiontag}[1]{\textcolor{handbookException}{\textbf{[E#1]}}}
 \newenvironment{note}{\begin{quote}\textcolor{handbookNoteMarker}{}\par}{\end{quote}}
 \newenvironment{formula}{\begin{quote}\textcolor{handbookFormulaMarker}{}\par}{\end{quote}}
