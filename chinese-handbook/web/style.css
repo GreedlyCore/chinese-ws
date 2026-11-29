@@ -19,6 +19,12 @@ header {
   text-decoration: none;
 }
 .header-actions a:hover { background: var(--panel); }
+.font-controls { display: flex; gap: 4px; }
+.font-controls button { min-width: 44px; padding-inline: 8px; }
+.font-controls button:hover:not(:disabled) { background: var(--panel); }
+.font-controls button:disabled { cursor: default; opacity: 0.55; }
+.chapter-content { font-size: var(--handbook-text-size, 100%); }
+.chapter-content h1 { font-size: 2.2em; }
 main {
   max-width: 1680px;
   gap: 20px;

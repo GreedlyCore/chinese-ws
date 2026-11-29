@@ -15,6 +15,34 @@ theme.onclick = () => {
   try { localStorage.setItem('hanzi-theme', dark ? 'dark' : 'light'); } catch {}
 };
 
+const fontSmaller = document.querySelector('#font-smaller');
+const fontLarger = document.querySelector('#font-larger');
+const fontSizeKey = 'handbook-text-size';
+const fontSizeSteps = [75, 87.5, 100, 112.5, 125, 137.5, 150, 162.5, 175];
+let fontSizeIndex = fontSizeSteps.indexOf(100);
+
+try {
+  const savedIndex = fontSizeSteps.indexOf(Number(localStorage.getItem(fontSizeKey)));
+  if (savedIndex >= 0) fontSizeIndex = savedIndex;
+} catch {}
+
+function applyFontSize() {
+  const size = fontSizeSteps[fontSizeIndex];
+  document.documentElement.style.setProperty('--handbook-text-size', `${size}%`);
+  fontSmaller.disabled = fontSizeIndex === 0;
+  fontLarger.disabled = fontSizeIndex === fontSizeSteps.length - 1;
+}
+
+function changeFontSize(step) {
+  fontSizeIndex += step;
+  applyFontSize();
+  try { localStorage.setItem(fontSizeKey, fontSizeSteps[fontSizeIndex]); } catch {}
+}
+
+fontSmaller.onclick = () => changeFontSize(-1);
+fontLarger.onclick = () => changeFontSize(1);
+applyFontSize();
+
 function updateChapterLink() {
   const target = document.getElementById(location.hash.slice(1));
   const chapter = target?.closest('.chapter') || chapters[0];

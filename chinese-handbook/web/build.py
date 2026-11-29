@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the HTML edition with Pandoc installed on PATH."""
 import pathlib, re, subprocess, shutil
+from hashlib import sha256
 root=pathlib.Path(__file__).resolve().parents[1]
 out=pathlib.Path(__file__).resolve().parent/'dist'
 out.mkdir(exist_ok=True)
@@ -63,20 +64,28 @@ def resolve_links(stem, content):
 
 
 chapter_html = "".join(resolve_links(stem, content) for stem, content in chapters)
+asset_versions = {
+    name: sha256((root / "web" / name).read_bytes()).hexdigest()[:12]
+    for name in ("style.css", "app.js")
+}
 (out / "index.html").write_text(f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Chinese Grammar Handbook</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v={asset_versions['style.css']}">
   <script>try{{if(localStorage.getItem('hanzi-theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v={asset_versions['app.js']}"></script>
 </head>
 <body>
 <header><a class="brand" href="./"><span class="seal">字</span> Chinese Handbook</a>
 <div class="header-actions">
+  <div class="font-controls" role="group" aria-label="Handbook text size">
+    <button id="font-smaller" type="button" aria-label="Decrease handbook text size" title="Decrease handbook text size">−F</button>
+    <button id="font-larger" type="button" aria-label="Increase handbook text size" title="Increase handbook text size">+F</button>
+  </div>
   <a href="handbook.pdf">Download PDF</a>
   <a href="../">Hanzi graph</a>
   <button id="theme" type="button">☾ Night</button>
