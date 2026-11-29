@@ -6,6 +6,7 @@ import pathlib
 import re
 import shutil
 import subprocess
+from html import escape
 from hashlib import sha256
 from tempfile import TemporaryDirectory
 from urllib.parse import quote
@@ -36,6 +37,80 @@ diagram_descriptions = {
     "chapter4": ["Go to the library (去图书馆) with the purpose of studying (学习)."],
     "chapter5": ["A lunar month lasts 29 or 30 days, with a full moon around day 15."],
 }
+
+def phonetics_tables(source):
+    """Convert the source's phonetic grids without treating shortstack line breaks as table rows."""
+    tables = []
+
+    def argument(text, pos):
+        if pos >= len(text) or text[pos] != "{":
+            raise ValueError("Expected a braced phonetics argument")
+        start, depth = pos + 1, 1
+        for pos in range(start, len(text)):
+            if text[pos] == "{":
+                depth += 1
+            elif text[pos] == "}":
+                depth -= 1
+                if depth == 0:
+                    return text[start:pos], pos + 1
+        raise ValueError("Unclosed phonetics argument")
+
+    def render_cell(value):
+        value = value.strip()
+        if not value:
+            return "<td></td>"
+        if not value.startswith(r"\phoneticcell"):
+            raise ValueError(f"Unexpected phonetics cell: {value!r}")
+        pos = len(r"\phoneticcell")
+        phonetic, pos = argument(value, pos)
+        cue, pos = argument(value, pos)
+        if value[pos:].strip():
+            raise ValueError(f"Unexpected text after phonetics cell: {value[pos:]!r}")
+
+        def display(text):
+            text = re.sub(r"\\aspirated\{([^{}]+)\}", r"\1↑", text)
+            text = re.sub(r"\\shortstack\{([^{}]+)\}", r"\1", text)
+            return "<br>".join(escape(part) for part in text.split(r"\\"))
+
+        return ('<td><div class="phonetic-cell">'
+                f'<span class="phonetic-cue" lang="ru">{display(cue)}</span>'
+                f'<span class="phonetic-sound">{display(phonetic)}</span>'
+                '</div></td>')
+
+    def replace(match):
+        columns = int(match[1])
+        content = re.sub(r"\\hline\b", "", match[2])
+        rows, cells, start, depth = [], [], 0, 0
+        i = 0
+        while i < len(content):
+            if content[i] == "{":
+                depth += 1
+            elif content[i] == "}":
+                depth -= 1
+            elif depth == 0 and content[i] == "&":
+                cells.append(content[start:i])
+                start = i + 1
+            elif depth == 0 and content[i:i + 2] == r"\\":
+                cells.append(content[start:i])
+                if len(cells) != columns:
+                    raise ValueError(f"Phonetics table expected {columns} columns, got {len(cells)}")
+                rows.append(cells)
+                cells, start = [], i + 2
+                i += 1
+            i += 1
+        if content[start:].strip() or cells:
+            raise ValueError("Incomplete phonetics table")
+        label = "Mandarin finals" if columns == 9 else "Mandarin initials"
+        body = "".join("<tr>" + "".join(render_cell(cell) for cell in row) + "</tr>" for row in rows)
+        tables.append(f'<div class="phonetic-table-wrap"><table class="phonetic-table" aria-label="{label}"><tbody>{body}</tbody></table></div>')
+        return f"\n\nHANDBOOKPHONETICSTABLE{len(tables)}END\n\n"
+
+    pattern = re.compile(
+        r"\\begin\{tabularx\}\{\\linewidth\}\{\|\*\{([89])\}\{>\{\\centering\\arraybackslash\}X\|\}\}"
+        r"(.*?)\\end\{tabularx\}", re.S,
+    )
+    source = pattern.sub(replace, source)
+    return source, tables
 
 
 def embed_diagrams(stem, source, diagrams):
@@ -101,16 +176,23 @@ anchors = {}
 diagrams = []
 for stem, title in sections:
     source = macros + embed_diagrams(stem, (root / (stem + ".tex")).read_text(encoding="utf-8"), diagrams)
+    source, phonetics = phonetics_tables(source)
     result = subprocess.run(
         ["pandoc", "-f", "latex", "-t", "html5", "--mathml", f"--id-prefix={stem}-",
          "--lua-filter", str(root / "web" / "handbook.lua")],
         input=source, text=True, stdout=subprocess.PIPE, check=True, env=pandoc_env,
     )
-    for anchor in re.findall(r'\bid="([^"]+)"', result.stdout):
+    chapter_body = result.stdout
+    for number, table in enumerate(phonetics, 1):
+        marker = f"<p>HANDBOOKPHONETICSTABLE{number}END</p>"
+        if marker not in chapter_body:
+            raise ValueError("Phonetics table marker was not preserved")
+        chapter_body = chapter_body.replace(marker, table, 1)
+    for anchor in re.findall(r'\bid="([^"]+)"', chapter_body):
         anchors.setdefault(anchor.removeprefix(stem + "-"), []).append(anchor)
     chapters.append((stem, f"""
 <section id="{stem}" class="chapter" data-chapter="{stem}.html">
-  <div class="chapter-content">{result.stdout}</div>
+  <div class="chapter-content">{chapter_body}</div>
 </section>"""))
     # Keep bookmarks and links in existing GitHub issues working.
     (out / (stem + ".html")).write_text(f"""<!doctype html>

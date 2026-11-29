@@ -61,6 +61,28 @@ main {
 .chapter-list a[aria-current="location"] { font-weight: 600; }
 article { padding-inline: clamp(22px, 3vw, 48px); }
 
+.phonetic-table-wrap { max-width: 100%; overflow-x: auto; margin-block: 1rem; }
+.phonetic-table {
+  display: table;
+  width: 100%;
+  min-width: 34rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.phonetic-table td {
+  padding: 0;
+  border: 1px solid var(--phonetic-border, #9bc9c4);
+}
+.phonetic-cell {
+  min-height: 4.3em;
+  display: flex;
+  flex-direction: column;
+  padding: 0.25em 0.45em;
+}
+.phonetic-cue { color: var(--green); text-align: right; font-size: 0.78em; }
+.phonetic-sound { margin: auto; color: var(--ink); text-align: center; line-height: 1.15; }
+:root[data-theme="dark"] { --phonetic-border: #476b60; }
+
 /* Pinyin follows the LaTeX tone colors, with shades for readable contrast. */
 :root {
   --tone-1: #d32f2f;
