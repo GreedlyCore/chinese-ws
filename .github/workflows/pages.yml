@@ -22,8 +22,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install Pandoc
-        run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Install handbook build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc latexmk texlive-xetex texlive-latex-extra \
+            texlive-lang-chinese fonts-noto-cjk fonts-dejavu-core poppler-utils
       - name: Build handbook
         run: python3 chinese-handbook/web/build.py
       - name: Assemble Pages site

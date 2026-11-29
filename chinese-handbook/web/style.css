@@ -24,6 +24,23 @@ header {
 .font-controls button:disabled { cursor: default; opacity: 0.55; }
 .chapter-content { font-size: var(--handbook-text-size, 100%); }
 .chapter-content h1 { font-size: 2.2em; }
+.chapter-content > p { max-inline-size: 74ch; }
+.chapter-content img[src^="diagrams/"] {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.graph-word {
+  color: inherit;
+  text-decoration: underline dotted var(--green);
+  text-underline-offset: 0.2em;
+}
+.graph-word:hover,
+.graph-word:focus-visible { color: var(--green); }
 main {
   max-width: 1680px;
   gap: 20px;
@@ -129,7 +146,6 @@ article { padding-inline: clamp(22px, 3vw, 48px); }
 }
 .grammar-formula > :first-child { margin-block-start: 0; }
 .grammar-formula > :last-child { margin-block-end: 0; }
-.grammar-formula mjx-container[jax][display="true"] { margin: 0; }
 
 .reader-highlight {
   background-color: #ffe77f;
@@ -147,13 +163,12 @@ article { padding-inline: clamp(22px, 3vw, 48px); }
   max-width: min(22rem, calc(100vw - 28px));
   max-height: calc(100vh - 28px);
   padding: 12px 15px;
-  overflow: hidden;
+  overflow: auto;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 10px;
   box-shadow: 0 4px 18px #0003;
-  pointer-events: none;
   font-size: 0.9375rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -170,4 +185,8 @@ article { padding-inline: clamp(22px, 3vw, 48px); }
 .suggestion-card p {
   margin: 4px 0 0;
   white-space: pre-wrap;
+}
+.suggestion-card a {
+  display: inline-block;
+  margin-top: 6px;
 }

@@ -7,8 +7,22 @@ for tone = 1, 5 do
   color_classes["tone" .. tone] = "pinyin-tone-" .. tone
 end
 
+local graph_words = {}
+for word, encoded in (os.getenv("HANDBOOK_GRAPH_WORDS") or ""):gmatch("([^\t\n]+)\t([^\n]+)") do
+  graph_words[word] = encoded
+end
+
 function Span(span)
   local style = span.attributes.style or ""
+  if style == "color: handbookWord" then
+    local word = pandoc.utils.stringify(span)
+    local encoded = graph_words[word]
+    if encoded then
+      local attr = pandoc.Attr("", {"graph-word"}, {lang = "zh"})
+      return pandoc.Link(span.content, "../?word=" .. encoded, "Explore " .. word .. " in the Hanzi graph", attr)
+    end
+    return span.content
+  end
   local class = color_classes[style:match("^color:%s*(%w+);?$")]
   if class then
     span.attributes.style = nil

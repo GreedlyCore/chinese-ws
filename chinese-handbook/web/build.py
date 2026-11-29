@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
-"""Build the HTML edition with Pandoc installed on PATH."""
-import pathlib, re, subprocess, shutil
+"""Build the web and PDF editions from the same LaTeX source."""
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
 from hashlib import sha256
+from tempfile import TemporaryDirectory
+from urllib.parse import quote
 root=pathlib.Path(__file__).resolve().parents[1]
 out=pathlib.Path(__file__).resolve().parent/'dist'
 out.mkdir(exist_ok=True)
 macros=r'''\newcommand{\pysyl}[2]{\textcolor{tone#1}{#2}}
-\newcommand{\tablehanzi}[1]{#1}
+\newcommand{\tablehanzi}[1]{\textcolor{handbookWord}{#1}}
+\newcommand{\graphword}[1]{\textcolor{handbookWord}{#1}}
 \newcommand{\correctexample}{\textsuperscript{\textcolor{handbookCheck}{✓}}}
 \newcommand{\incorrectexample}{\textsuperscript{\textcolor{handbookCross}{×}}}
 \newcommand{\goodexample}[1]{#1\correctexample}
@@ -18,23 +26,85 @@ macros=r'''\newcommand{\pysyl}[2]{\textcolor{tone#1}{#2}}
 \newcommand{\aspirated}[1]{#1 ↑}
 \newcommand{\phoneticcell}[2]{#1 (#2)}
 '''
-sections=[('chapter0-intro','Introduction'),('chapter1','Phonetics'),('chapter2','Sentence construction'),('chapter3','Health and campus life'),('chapter4','Introductions and routines'),('chapter5','Chinese festivals'),('chapter6','Family')]
-sections = [(stem, title) for stem, title in sections if (root / (stem + ".tex")).exists()]
+
+diagram_pattern = re.compile(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', re.S)
+diagram_descriptions = {
+    "chapter3": [
+        "In 我身体很好, 我 is the main subject and 身体很好 is the whole predicate.",
+        "The distance from 我的宿舍 (my dorm) to 教室 (the classroom), expressed with 离.",
+    ],
+    "chapter4": ["Go to the library (去图书馆) with the purpose of studying (学习)."],
+    "chapter5": ["A lunar month lasts 29 or 30 days, with a full moon around day 15."],
+}
+
+
+def embed_diagrams(stem, source, diagrams):
+    def replace(match):
+        number = len(diagrams) + 1
+        diagrams.append(match[0])
+        desc = next(descriptions, "Diagram from the Chinese Grammar Handbook")
+        return rf"\includegraphics[alt={{{desc}}}]{{diagrams/diagram-{number}.svg}}"
+
+    descriptions = iter(diagram_descriptions.get(stem, []))
+    return diagram_pattern.sub(replace, source)
+
+
+def build_diagrams(diagrams):
+    if not diagrams:
+        return
+    destination = out / "diagrams"
+    destination.mkdir(exist_ok=True)
+    with TemporaryDirectory() as folder:
+        tex = pathlib.Path(folder) / "diagrams.tex"
+        tex.write_text(
+            "\\documentclass[border=6pt,multi=tikzpicture]{standalone}\n"
+            "\\input{preamble.tex}\n\\begin{document}\n"
+            + "\n".join(diagrams) + "\n\\end{document}\n", encoding="utf-8",
+        )
+        subprocess.run(
+            ["xelatex", "-halt-on-error", "-interaction=nonstopmode",
+             f"-output-directory={folder}", str(tex)],
+            cwd=root, check=True,
+        )
+        for page in range(1, len(diagrams) + 1):
+            subprocess.run(
+                ["pdftocairo", "-svg", "-f", str(page), "-l", str(page),
+                 str(tex.with_suffix(".pdf")), str(destination / f"diagram-{page}.svg")],
+                check=True,
+            )
+
+
+graph_source = (root.parent / "hanzi-graph" / "dist" / "data.js").read_text(encoding="utf-8")
+graph_data = json.loads(graph_source.strip().removeprefix("window.HANZI_DATA=").removesuffix(";"))
+graph_words = "\n".join(
+    f"{node['id']}\t{quote(node['id'])}"
+    for node in graph_data["nodes"] if not node["component"]
+)
+pandoc_env = {**os.environ, "HANDBOOK_GRAPH_WORDS": graph_words}
+chapter_titles = {
+    "chapter0-intro": "Introduction",
+    "chapter1": "Phonetics",
+    "chapter2": "Sentence construction",
+    "chapter3": "Health and campus life",
+    "chapter4": "Introductions and routines",
+    "chapter5": "Chinese festivals",
+    "chapter6": "Family",
+}
+main_source = (root / "main.tex").read_text(encoding="utf-8")
+chapter_inputs = re.findall(r'^\s*\\input\{(chapter[^}/]+)\.tex\}', main_source, re.M)
+sections = [(stem, chapter_titles.get(stem, stem.title())) for stem in chapter_inputs]
 chapter_links = "\n        ".join(
     f'<li><a href="#{stem}">{title}</a></li>' for stem, title in sections
 )
 chapters = []
 anchors = {}
+diagrams = []
 for stem, title in sections:
-    source = macros + (root / (stem + ".tex")).read_text(encoding="utf-8")
-    source = re.sub(
-        r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',
-        r'\\textit{Diagram available in the PDF edition.}', source, flags=re.S,
-    )
+    source = macros + embed_diagrams(stem, (root / (stem + ".tex")).read_text(encoding="utf-8"), diagrams)
     result = subprocess.run(
-        ["pandoc", "-f", "latex", "-t", "html5", "--mathjax", f"--id-prefix={stem}-",
+        ["pandoc", "-f", "latex", "-t", "html5", "--mathml", f"--id-prefix={stem}-",
          "--lua-filter", str(root / "web" / "handbook.lua")],
-        input=source, text=True, capture_output=True, check=True,
+        input=source, text=True, stdout=subprocess.PIPE, check=True, env=pandoc_env,
     )
     for anchor in re.findall(r'\bid="([^"]+)"', result.stdout):
         anchors.setdefault(anchor.removeprefix(stem + "-"), []).append(anchor)
@@ -73,7 +143,6 @@ asset_versions = {
   <title>Chinese Grammar Handbook</title>
   <link rel="stylesheet" href="style.css?v={asset_versions['style.css']}">
   <script>try{{if(localStorage.getItem('hanzi-theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <script defer src="app.js?v={asset_versions['app.js']}"></script>
 </head>
 <body>
@@ -97,7 +166,7 @@ asset_versions = {
   </aside>
   <article>{chapter_html}</article>
 </main>
-<div id="suggestion-popup" role="tooltip" hidden></div>
+<div id="suggestion-popup" role="region" aria-label="Passage suggestions" hidden></div>
 <div id="selection" hidden><button id="suggest" type="button">Suggest a correction</button></div>
 <dialog id="review-dialog" aria-labelledby="review-heading">
   <form id="review-form">
@@ -114,6 +183,9 @@ asset_versions = {
 </dialog>
 </body></html>
 """, encoding="utf-8")
-for name in ("style.css", "app.js", "handbook.pdf"):
+for name in ("style.css", "app.js"):
     shutil.copy(root / "web" / name, out / name)
 shutil.copytree(root / "images", out / "images", dirs_exist_ok=True)
+build_diagrams(diagrams)
+subprocess.run(["make", "pdf", "SOURCE=main", "TARGET=main", "BACKEND=-xelatex"], cwd=root, check=True)
+shutil.copy(root / "build" / "main.pdf", out / "handbook.pdf")

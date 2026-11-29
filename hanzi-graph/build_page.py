@@ -5,13 +5,17 @@ from build_data import build, refresh
 
 ROOT = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--refresh', action='store_true', help='Capture current Chinese notes from AnkiConnect first (read only)')
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--refresh', action='store_true', help='Capture current Chinese notes from AnkiConnect first (read only)')
+mode.add_argument('--assets-only', action='store_true', help='Build the portable page with the existing public graph data')
 args = parser.parse_args()
 if args.refresh:
     refresh()
-build()
+if not args.assets_only:
+    build()
 dist = ROOT / 'dist'
 page = (dist / 'index.html').read_text()
+page = page.replace('href="handbook/"', 'href="https://greedlycore.github.io/chinese-ws/handbook/"')
 for license_name in ('IDS-LICENSE.txt', 'DICTIONARY-LICENSE.txt', 'DICTIONARY-GPL.txt'):
     license_data = base64.b64encode((dist/license_name).read_bytes()).decode('ascii')
     page = page.replace('href="' + license_name + '"',

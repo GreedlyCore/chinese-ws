@@ -67,14 +67,14 @@ document.addEventListener('selectionchange', () => {
   const chapter = selection?.anchorNode?.parentElement?.closest('.chapter-content');
   const quote = selection?.toString().trim();
   selected = quote && chapter?.contains(selection.focusNode)
-    ? {quote, chapter: chapter.closest('.chapter')} : null;
+    ? {quote, chapter: chapter.closest('.chapter'), range: selection.getRangeAt(0).cloneRange()} : null;
   selectionButton.hidden = !selected;
 });
 
 document.querySelector('#suggest').addEventListener('pointerdown', event => event.preventDefault());
 document.querySelector('#suggest').onclick = () => {
   if (!selected) return;
-  draft = selected;
+  draft = {...selected, selector: passageSelector(selected.chapter, selected.range)};
   document.querySelector('#review-quote').textContent = draft.quote;
   suggestion.value = '';
   dialog.showModal();
@@ -83,22 +83,57 @@ document.querySelector('#suggest').onclick = () => {
 document.querySelector('#cancel-review').onclick = () => dialog.close();
 document.querySelector('#review-form').onsubmit = event => {
   event.preventDefault();
-  const page = new URL('./#' + draft.chapter.id, location.href);
+  const page = new URL('./', location.href);
+  page.hash = draft.selector.anchor;
+  const metadata = JSON.stringify(draft.selector).replaceAll('-->', '--\\u003e');
   const url = new URL(`https://github.com/${repo}/issues/new`);
   url.searchParams.set('title', `Handbook: ${draft.chapter.dataset.chapter}`);
   url.searchParams.set('body', [
-    `Handbook page: ${page.href}`, '', 'Selected text:',
+    `Handbook page: ${page.href}`, '', `<!-- handbook-passage ${metadata} -->`, '', 'Selected text:',
     ...draft.quote.split('\n').map(line => '> ' + line),
     '', 'Suggestion:', suggestion.value.trim(),
   ].join('\n'));
   location.assign(url);
 };
 
+const headingSelector = 'h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]';
+const mathSelector = 'math, .math, mjx-container';
+
+function normalizeQuote(text) {
+  return text.replace(/[\s✓×]/g, '');
+}
+
+function passageSelector(chapter, range) {
+  const content = chapter.querySelector('.chapter-content');
+  const before = document.createRange();
+  before.selectNodeContents(content);
+  before.setEnd(range.startContainer, range.startOffset);
+  const after = document.createRange();
+  after.selectNodeContents(content);
+  after.setStart(range.endContainer, range.endOffset);
+  const heading = [...content.querySelectorAll(headingSelector)]
+    .findLast(element => before.comparePoint(element, 0) === 0);
+
+  function contextText(part) {
+    const copy = part.cloneContents();
+    copy.querySelectorAll(mathSelector).forEach(math => math.remove());
+    return normalizeQuote(copy.textContent);
+  }
+
+  return {
+    anchor: heading?.id || chapter.id,
+    prefix: contextText(before).slice(-48),
+    suffix: contextText(after).slice(0, 48),
+  };
+}
+
 const popup = document.querySelector('#suggestion-popup');
 const suggestionsByMark = new WeakMap();
 let activeMark;
+let closeTimer;
 
 function showSuggestion(mark, x, y) {
+  clearTimeout(closeTimer);
   if (activeMark !== mark) {
     activeMark?.removeAttribute('aria-describedby');
     activeMark = mark;
@@ -110,7 +145,11 @@ function showSuggestion(mark, x, y) {
       byline.textContent = `@${author} · #${number}`;
       const message = document.createElement('p');
       message.textContent = comment || 'No comment was added.';
-      card.append(byline, message);
+      const jump = document.createElement('a');
+      jump.href = '#suggestion-' + number;
+      jump.textContent = 'Jump to passage';
+      jump.addEventListener('click', hideSuggestion);
+      card.append(byline, message, jump);
       return card;
     });
     popup.replaceChildren(...cards);
@@ -128,45 +167,68 @@ function showSuggestion(mark, x, y) {
 }
 
 function hideSuggestion() {
+  clearTimeout(closeTimer);
   activeMark?.removeAttribute('aria-describedby');
   activeMark = null;
   popup.hidden = true;
 }
 
+function isInSuggestion(target) {
+  return target instanceof Node && (activeMark?.contains(target) || popup.contains(target));
+}
+
 document.addEventListener('pointerover', event => {
+  if (popup.contains(event.target)) clearTimeout(closeTimer);
   const mark = event.target.closest('.reader-highlight');
   if (mark && !dialog.open) showSuggestion(mark, event.clientX, event.clientY);
 });
 document.addEventListener('pointerout', event => {
-  if (activeMark?.contains(event.target) && !activeMark.contains(event.relatedTarget)) {
-    hideSuggestion();
+  if (isInSuggestion(event.target) && !isInSuggestion(event.relatedTarget)) {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(hideSuggestion, 200);
   }
 });
-document.addEventListener('pointerdown', hideSuggestion);
+document.addEventListener('pointerdown', event => {
+  if (!isInSuggestion(event.target)) hideSuggestion();
+});
 document.addEventListener('focusin', event => {
+  if (popup.contains(event.target)) clearTimeout(closeTimer);
   const mark = event.target.closest('.reader-highlight');
   if (!mark) return;
   const {right, top} = mark.getBoundingClientRect();
   showSuggestion(mark, right, top);
 });
 document.addEventListener('focusout', event => {
-  if (event.target === activeMark) hideSuggestion();
+  if (isInSuggestion(event.target) && !isInSuggestion(event.relatedTarget)) hideSuggestion();
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') hideSuggestion();
+  if (event.key === 'Enter' && activeMark === event.target) popup.querySelector('a')?.focus();
 });
-window.addEventListener('scroll', hideSuggestion, true);
+window.addEventListener('scroll', event => {
+  if (!popup.contains(event.target)) hideSuggestion();
+}, true);
 window.addEventListener('resize', hideSuggestion);
 
 function parseSuggestion(issue) {
   const body = issue.body || '';
   const match = body.match(/^Selected text:[ \t]*\r?\n((?:>[^\r\n]*(?:\r?\n|$))+)/m);
   if (!match) return null;
-  const quote = match[1].replace(/^> ?/gm, '').replace(/[\s✓×]/g, '');
+  const quote = normalizeQuote(match[1].replace(/^> ?/gm, ''));
   if (!quote) return null;
   const rest = body.slice(match.index + match[0].length).trimStart();
   const comment = rest.replace(/^Suggestion:[ \t]*/i, '').trim();
-  return {quote, comment, number: issue.number, author: issue.user?.login || 'GitHub reader'};
+  let selector;
+  try {
+    const metadata = body.match(/^<!-- handbook-passage (.+) -->$/m);
+    if (metadata) {
+      const {anchor, prefix, suffix} = JSON.parse(metadata[1]);
+      if ([anchor, prefix, suffix].every(value => typeof value === 'string')) selector = {anchor, prefix, suffix};
+    }
+  } catch {
+    // Issues with invalid metadata can still use a uniquely matching quote.
+  }
+  return {quote, comment, selector, number: issue.number, author: issue.user?.login || 'GitHub reader'};
 }
 
 function indexPassages(content) {
@@ -176,7 +238,7 @@ function indexPassages(content) {
   while (walker.nextNode()) {
     const node = walker.currentNode;
     // A pasted quote can omit math glyphs and the raised example markers.
-    if (node.parentElement.closest('.math, mjx-container')) continue;
+    if (node.parentElement.closest(mathSelector)) continue;
     const offsets = [];
     const start = text.length;
     for (const match of node.data.matchAll(/[^\s✓×]/g)) {
@@ -188,11 +250,37 @@ function indexPassages(content) {
   return {text, entries};
 }
 
+function locateQuote({quote, selector}, text, entries, content) {
+  const matches = [];
+  for (let start = text.indexOf(quote); start >= 0; start = text.indexOf(quote, start + 1)) {
+    matches.push(start);
+  }
+  if (matches.length === 1) return matches[0];
+  if (!selector || !matches.length) return -1;
+
+  const headings = [...content.querySelectorAll(headingSelector)];
+  const headingIndex = headings.findIndex(heading => heading.id === selector.anchor);
+  const heading = headings[headingIndex];
+  const nextHeading = headings[headingIndex + 1];
+  const ranked = matches.map(start => {
+    const entry = entries.find(({end}) => start < end);
+    const end = start + quote.length;
+    const follows = element => element === entry.node.parentElement ||
+      (element.compareDocumentPosition(entry.node) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const insideSection = heading && follows(heading) && (!nextHeading || !follows(nextHeading));
+    const samePrefix = selector.prefix && text.slice(0, start).endsWith(selector.prefix);
+    const sameSuffix = selector.suffix && text.startsWith(selector.suffix, end);
+    const contextMatches = Number(Boolean(samePrefix)) + Number(Boolean(sameSuffix));
+    return {start, score: Number(Boolean(insideSection)) + 2 * contextMatches};
+  }).sort((a, b) => b.score - a.score);
+  return ranked[0].score > ranked[1].score ? ranked[0].start : -1;
+}
+
 function markSuggestions(content, suggestions) {
   const {text, entries} = indexPassages(content);
   for (const suggestion of suggestions) {
-    const start = text.indexOf(suggestion.quote);
-    if (start < 0 || text.indexOf(suggestion.quote, start + 1) >= 0) continue;
+    const start = locateQuote(suggestion, text, entries, content);
+    if (start < 0) continue;
     const end = start + suggestion.quote.length;
 
     for (const entry of entries) {
@@ -228,7 +316,15 @@ function markSuggestions(content, suggestions) {
       mark.className = 'reader-highlight';
       mark.textContent = part;
       if (matching.some(suggestion => !focusable.has(suggestion.number))) mark.tabIndex = 0;
-      for (const suggestion of matching) focusable.add(suggestion.number);
+      for (const suggestion of matching) {
+        if (!focusable.has(suggestion.number)) {
+          const anchor = document.createElement('span');
+          anchor.id = 'suggestion-' + suggestion.number;
+          anchor.className = 'suggestion-anchor';
+          fragment.append(anchor);
+          focusable.add(suggestion.number);
+        }
+      }
       suggestionsByMark.set(mark, matching);
       fragment.append(mark);
     }
@@ -236,19 +332,55 @@ function markSuggestions(content, suggestions) {
   }
 }
 
-async function loadFeedback() {
-  const response = await fetch(`https://api.github.com/repos/${repo}/issues?state=open&per_page=100`);
-  if (!response.ok) throw new Error('GitHub Issues request failed');
-  const issues = (await response.json()).filter(issue => !issue.pull_request);
+let feedbackVersion;
+let refreshingFeedback = false;
 
+async function loadFeedback() {
+  const response = await fetch(`https://api.github.com/repos/${repo}/issues?state=open&per_page=100`, {
+    cache: 'no-cache',
+  });
+  if (!response.ok) throw new Error('GitHub Issues request failed');
+  const issues = (await response.json()).filter(issue => !issue.pull_request && issue.state === 'open');
+  const version = JSON.stringify(issues.map(({number, title, body, user}) => [number, title, body, user?.login]));
+  if (version === feedbackVersion) return;
+
+  const previousTarget = document.getElementById(location.hash.slice(1));
+  hideSuggestion();
   for (const chapter of chapters) {
     const titles = [`Handbook: ${chapter.dataset.chapter}`];
     if (chapter === chapters[0]) titles.push('Handbook: index.html');
     const suggestions = issues.filter(issue => titles.includes(issue.title)).map(parseSuggestion).filter(Boolean);
-    if (suggestions.length) markSuggestions(chapter.querySelector('.chapter-content'), suggestions);
+    const content = chapter.querySelector('.chapter-content');
+    const marks = content.querySelectorAll('.reader-highlight');
+    if (marks.length) {
+      marks.forEach(mark => mark.replaceWith(...mark.childNodes));
+      content.querySelectorAll('.suggestion-anchor').forEach(anchor => anchor.remove());
+      content.normalize();
+    }
+    if (suggestions.length) markSuggestions(content, suggestions);
+  }
+  feedbackVersion = version;
+  if (!previousTarget && /^#suggestion-\d+$/.test(location.hash)) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    updateChapterLink();
   }
 }
 
-loadFeedback().catch(() => {
-  // Readers can still submit corrections if existing suggestions cannot load.
+async function refreshFeedback() {
+  if (document.hidden || refreshingFeedback) return;
+  refreshingFeedback = true;
+  try {
+    await loadFeedback();
+  } catch {
+    // Keep the last successful results during a temporary API failure.
+  } finally {
+    refreshingFeedback = false;
+  }
+}
+
+document.addEventListener('visibilitychange', refreshFeedback);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) refreshFeedback();
 });
+setInterval(refreshFeedback, 120_000);
+refreshFeedback();

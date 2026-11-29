@@ -4,7 +4,8 @@ const nodes = new Map(D.nodes.map(n => [n.id, n]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const degree = id => D.edges.filter(e => e.source === id || e.target === id).length;
-let selected = nodes.has('学') ? '学' : D.nodes[0].id;
+const requestedWord = new URLSearchParams(location.search).get('word');
+let selected = nodes.has(requestedWord) ? requestedWord : nodes.has('学') ? '学' : D.nodes[0].id;
 let overview = false;
 const eligible = n => !$('deck').value || n.decks.includes($('deck').value) || (n.component && D.nodes.some(w => w.id.includes(n.id) && w.decks.includes($('deck').value)));
 const fold = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s/g,'');
@@ -101,7 +102,21 @@ function draw() {
     if(!overview){const p=pos.get(selected);viewport.scrollTop=Math.max(0,p.y-viewport.clientHeight/2);}
   }).catch(err=>{console.error(err);$('graph').textContent='The graph could not render. Reload the page to retry.';});
 }
-function choose(id) {selected=id;overview=false;library();detail();draw();}
+function rememberWord() {
+  if (location.protocol === 'file:') return;
+  const url = new URL(location.href);
+  url.searchParams.set('word', selected);
+  history.replaceState(null, '', url);
+}
+
+function choose(id) {
+  selected = id;
+  overview = false;
+  rememberWord();
+  library();
+  detail();
+  draw();
+}
 $('stats').innerHTML=`<div><b>${D.nodes.filter(n=>n.id.length===1).length}</b><span>characters</span></div><div><b>${D.nodes.filter(n=>n.id.length>1).length}</b><span>words & expressions</span></div><div><b>${D.edges.length}</b><span>connections</span></div>`;
 const decks=[...new Set(D.nodes.flatMap(n=>n.decks))].sort();
 decks.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;$('deck').appendChild(o);});
@@ -109,7 +124,15 @@ $('source').textContent=`${D.meta.source} · ${D.meta.noteCount} notes`;
 $('source').title=`${D.meta.excludedCount} sentence, exercise, numeric, or mixed-text entries omitted. Components without cards are marked. Only notes captured from Anki are included. Pinyin and meanings are copied from your cards. This is character addition, not historical etymology.`;
 $('search').addEventListener('input',library);
 $('search').addEventListener('keydown',e=>{if(e.key==='Enter'){const match=$('library-list').querySelector('[data-id]');if(match)choose(match.dataset.id);}});
-$('deck').addEventListener('change',()=>{if(!eligible(nodes.get(selected))){selected=D.nodes.filter(eligible).sort((a,b)=>degree(b.id)-degree(a.id))[0]?.id || selected;}library();detail();draw();});
+$('deck').addEventListener('change', () => {
+  if (!eligible(nodes.get(selected))) {
+    selected = D.nodes.filter(eligible).sort((a, b) => degree(b.id) - degree(a.id))[0]?.id || selected;
+    rememberWord();
+  }
+  library();
+  detail();
+  draw();
+});
 document.addEventListener('click',e=>{const button=e.target.closest('[data-id]');if(button&&nodes.has(button.dataset.id))choose(button.dataset.id);});
 $('reset').addEventListener('click',()=>{draw();$('graph').parentElement.scrollLeft=0;});
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(draw,150);});
