@@ -26,11 +26,15 @@ header {
 .chapter-content { font-size: var(--handbook-text-size, 100%); }
 .chapter-content h1 { font-size: 2.2em; }
 .chapter-content > p { max-inline-size: 74ch; }
+.chapter-content p:has(> img[src^="diagrams/"]) {
+  max-inline-size: none;
+}
 .chapter-content img[src^="diagrams/"] {
   display: block;
-  width: auto;
+  width: min(100%, 48rem);
   max-width: 100%;
   height: auto;
+  margin-inline: auto;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -164,7 +168,7 @@ article { padding-inline: clamp(22px, 3vw, 48px); }
   width: fit-content;
   min-width: min(22rem, 100%);
   max-width: 100%;
-  margin-block: 1rem;
+  margin: 1rem auto;
   padding: 0.65em 1em;
   border: 1px solid var(--formula-border);
   border-inline-start-width: 4px;
