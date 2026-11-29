@@ -11,6 +11,7 @@ header {
   flex-wrap: wrap;
   gap: 8px;
 }
+.handbook-version { align-self: center; color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
 .header-actions a {
   border: 1px solid var(--line);
   border-radius: 6px;

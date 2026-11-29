@@ -3,6 +3,7 @@
 /.aws/
 /.codex/
 /presentations-chinese1/
+**/sources/
 /zzz/
 
 # Python environments and caches

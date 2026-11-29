@@ -165,6 +165,11 @@ chapter_titles = {
     "chapter5": "Chinese festivals",
     "chapter6": "Family",
 }
+version_source = (root / "version.tex").read_text(encoding="utf-8")
+version_match = re.search(r"\\newcommand\{\\handbookversion\}\{([0-9]+\.[0-9]+)\}", version_source)
+if not version_match:
+    raise ValueError("Invalid handbook version in version.tex")
+version = version_match.group(1)
 main_source = (root / "main.tex").read_text(encoding="utf-8")
 chapter_inputs = re.findall(r'^\s*\\input\{(chapter[^}/]+)\.tex\}', main_source, re.M)
 sections = [(stem, chapter_titles.get(stem, stem.title())) for stem in chapter_inputs]
@@ -230,6 +235,7 @@ asset_versions = {
 <body>
 <header><a class="brand" href="./"><span class="seal">字</span> Chinese Handbook</a>
 <div class="header-actions">
+  <span class="handbook-version">Version {version}</span>
   <div class="font-controls" role="group" aria-label="Handbook text size">
     <button id="font-smaller" type="button" aria-label="Decrease handbook text size" title="Decrease handbook text size">−F</button>
     <button id="font-larger" type="button" aria-label="Increase handbook text size" title="Increase handbook text size">+F</button>

@@ -6,6 +6,23 @@ The build publishes the chapters listed in `main.tex`, renders the TikZ diagrams
 as SVG, and generates the PDF download from the same source. GitHub Pages
 publishes the result alongside the Hanzi graph at `/handbook/`.
 
+## Handbook versions
+
+`../version.tex` is the shared version shown on the PDF title page and the
+website. A version has the form `chapter.solved`: the first number is the
+latest written chapter and the second is the number of handbook issues fixed
+and closed since that chapter became the current version. Version `6.0` is
+the initial baseline; its count starts at zero.
+
+For a release, update `version.tex`, commit the relevant changes, and create
+an annotated Git tag with the exact version (for example, `6.1`). Push the
+commit and tag. Count each fixed handbook issue once, when its fix is included
+in the release. Closing or reopening issues does not automatically change the
+version. When a new chapter is written, change the first number to that chapter
+and reset the second number to zero. The website is built from `main`, so its
+displayed version identifies the current handbook version; the Git tag pins
+the exact release commit.
+
 All chapters are on one page with links in the sidebar. Older chapter URLs
 redirect to the corresponding section.
 
