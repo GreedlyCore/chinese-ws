@@ -165,8 +165,10 @@ asset_versions = {
     </nav>
   </aside>
   <article>{chapter_html}</article>
+  <div class="suggestion-column">
+    <div id="suggestion-popup" role="region" aria-label="Passage suggestions" hidden></div>
+  </div>
 </main>
-<div id="suggestion-popup" role="region" aria-label="Passage suggestions" hidden></div>
 <div id="selection" hidden><button id="suggest" type="button">Suggest a correction</button></div>
 <dialog id="review-dialog" aria-labelledby="review-heading">
   <form id="review-form">

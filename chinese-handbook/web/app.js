@@ -132,7 +132,7 @@ const suggestionsByMark = new WeakMap();
 let activeMark;
 let closeTimer;
 
-function showSuggestion(mark, x, y) {
+function showSuggestion(mark) {
   clearTimeout(closeTimer);
   if (activeMark !== mark) {
     activeMark?.removeAttribute('aria-describedby');
@@ -157,13 +157,6 @@ function showSuggestion(mark, x, y) {
     mark.setAttribute('aria-describedby', popup.id);
   }
 
-  const gap = 14;
-  const {width, height} = popup.getBoundingClientRect();
-  const right = x + gap + width <= window.innerWidth - gap;
-  const left = right ? x + gap : x - gap - width;
-  const top = Math.min(y - 16, window.innerHeight - gap - height);
-  popup.style.left = `${Math.max(gap, left)}px`;
-  popup.style.top = `${Math.max(gap, top)}px`;
 }
 
 function hideSuggestion() {
@@ -180,12 +173,12 @@ function isInSuggestion(target) {
 document.addEventListener('pointerover', event => {
   if (popup.contains(event.target)) clearTimeout(closeTimer);
   const mark = event.target.closest('.reader-highlight');
-  if (mark && !dialog.open) showSuggestion(mark, event.clientX, event.clientY);
+  if (mark && !dialog.open) showSuggestion(mark);
 });
 document.addEventListener('pointerout', event => {
   if (isInSuggestion(event.target) && !isInSuggestion(event.relatedTarget)) {
     clearTimeout(closeTimer);
-    closeTimer = setTimeout(hideSuggestion, 200);
+    closeTimer = setTimeout(hideSuggestion, 600);
   }
 });
 document.addEventListener('pointerdown', event => {
@@ -195,8 +188,7 @@ document.addEventListener('focusin', event => {
   if (popup.contains(event.target)) clearTimeout(closeTimer);
   const mark = event.target.closest('.reader-highlight');
   if (!mark) return;
-  const {right, top} = mark.getBoundingClientRect();
-  showSuggestion(mark, right, top);
+  showSuggestion(mark);
 });
 document.addEventListener('focusout', event => {
   if (isInSuggestion(event.target) && !isInSuggestion(event.relatedTarget)) hideSuggestion();
