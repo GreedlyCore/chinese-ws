@@ -54,3 +54,4 @@ main:has(#overview-panel:not([hidden])){max-width:none;padding-inline:clamp(12px
 .shape-breakdown p[lang]{font-size:24px;margin-top:12px;overflow-wrap:anywhere}
 @media(max-width:1100px){#character-summary{grid-template-columns:1fr}.character-selected{gap:20px}.decomposition{padding:20px}}
 @media(max-width:650px){#character-summary{gap:18px}.decomposition{padding:16px}.component-equation{gap:8px;flex-wrap:wrap}.component-parts{flex-basis:100%;gap:8px}.component-tile{flex-basis:80px}.component-symbol{font-size:36px}}
+.view-tabs a{border:1px solid var(--line);border-radius:7px;padding:9px 18px;background:var(--surface);color:var(--ink);text-decoration:none}.view-tabs a:hover{background:var(--hover)}

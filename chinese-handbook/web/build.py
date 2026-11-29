@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the HTML edition with Pandoc installed on PATH."""
-import pathlib, subprocess, shutil
+import pathlib, re, subprocess, shutil
 root=pathlib.Path(__file__).resolve().parents[1]
 out=pathlib.Path(__file__).resolve().parent/'dist'
 out.mkdir(exist_ok=True)
@@ -14,16 +14,87 @@ macros=r'''\newcommand{\pysyl}[2]{#2}
 \newcommand{\phoneticcell}[2]{#1 (#2)}
 '''
 sections=[('chapter0-intro','Introduction'),('chapter1','Phonetics'),('chapter2','Sentence construction'),('chapter3','Health and campus life'),('chapter4','Introductions and routines'),('chapter5','Chinese festivals'),('chapter6','Family')]
-for stem,title in sections:
- source=root/(stem+'.tex')
- if not source.exists(): continue
- text=macros+source.read_text()
- text=__import__('re').sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',r'\\textit{Diagram available in the PDF edition.}',text,flags=__import__('re').S)
- result=subprocess.run(['pandoc','-f','latex','-t','html5','--mathjax'],input=text,text=True,capture_output=True,check=True)
- nav=''.join(f'<a href="{name}.html">{label}</a>' for name,label in sections if (root/(name+'.tex')).exists())
- html='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'''+title+''' · Chinese Handbook</title><link rel="stylesheet" href="style.css"><script>try{if(localStorage.getItem('hanzi-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><script defer src="app.js"></script></head><body><header><a class="brand" href="../"><span class="seal">字</span> Chinese Handbook</a><button id="theme">☾ Night</button></header><main><aside><a href="index.html">Handbook home</a>'''+nav+'''<a href="handbook.pdf">Download PDF</a><a href="../">Hanzi graph</a></aside><article><div class="eyebrow">CHINESE GRAMMAR HANDBOOK</div><div class="notice">Select text and choose “Suggest a correction” to share feedback with other readers.</div><div id="content">'''+result.stdout+'''</div><section class="feedback"><h2>Reader feedback</h2><p>Open suggestions for this chapter appear here. Select text to add one.</p><div id="reviews">Loading feedback…</div></section></article></main><div id="selection" hidden><button id="suggest">Suggest a correction</button></div></body></html>'''
- (out/(stem+'.html')).write_text(html)
-(out/'index.html').write_text((out/'chapter0-intro.html').read_text().replace('chapter0-intro.html', 'index.html'))
-for f in ['style.css','app.js']: shutil.copy(root/'web'/f,out/f)
-if (root/'web/handbook.pdf').exists(): shutil.copy(root/'web/handbook.pdf',out/'handbook.pdf')
-shutil.copytree(root/'images',out/'images',dirs_exist_ok=True)
+sections = [(stem, title) for stem, title in sections if (root / (stem + ".tex")).exists()]
+nav = "".join(f'<a href="#{stem}">{title}</a>' for stem, title in sections)
+chapters = []
+anchors = {}
+for stem, title in sections:
+    source = macros + (root / (stem + ".tex")).read_text(encoding="utf-8")
+    source = re.sub(
+        r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}',
+        r'\\textit{Diagram available in the PDF edition.}', source, flags=re.S,
+    )
+    result = subprocess.run(
+        ["pandoc", "-f", "latex", "-t", "html5", "--mathjax", f"--id-prefix={stem}-"],
+        input=source, text=True, capture_output=True, check=True,
+    )
+    for anchor in re.findall(r'\bid="([^"]+)"', result.stdout):
+        anchors.setdefault(anchor.removeprefix(stem + "-"), []).append(anchor)
+    chapters.append((stem, f"""
+<section id="{stem}" class="chapter" data-chapter="{stem}.html">
+  <div class="chapter-content">{result.stdout}</div>
+  <details class="feedback" hidden>
+    <summary class="review-count"></summary>
+    <div class="reviews"></div>
+  </details>
+</section>"""))
+    # Keep bookmarks and links in existing GitHub issues working.
+    (out / (stem + ".html")).write_text(f"""<!doctype html>
+<meta charset="utf-8"><title>{title} · Chinese Handbook</title>
+<script>location.replace('./#{stem}' + (location.hash ? '-' + location.hash.slice(1) : ''));</script>
+<a href="./#{stem}">Go to {title}</a>
+""", encoding="utf-8")
+
+def resolve_links(stem, content):
+    def resolve(match):
+        anchor = match[1]
+        options = anchors.get(anchor.removeprefix(stem + "-"), [])
+        if anchor not in options and len(options) == 1:
+            return f'href="#{options[0]}"'
+        return match[0]
+
+    return re.sub(r'href="#([^"]+)"', resolve, content)
+
+
+chapter_html = "".join(resolve_links(stem, content) for stem, content in chapters)
+(out / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chinese Grammar Handbook</title>
+  <link rel="stylesheet" href="style.css">
+  <script>try{{if(localStorage.getItem('hanzi-theme')==='dark')document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><span class="seal">字</span> Chinese Handbook</a>
+<div class="header-actions">
+  <a href="handbook.pdf">Download PDF</a>
+  <a href="../">Hanzi graph</a>
+  <button id="theme" type="button">☾ Night</button>
+</div></header>
+<main>
+  <aside><nav aria-label="Chapters">{nav}</nav></aside>
+  <article>{chapter_html}</article>
+</main>
+<div id="selection" hidden><button id="suggest" type="button">Suggest a correction</button></div>
+<dialog id="review-dialog" aria-labelledby="review-heading">
+  <form id="review-form">
+    <h2 id="review-heading">Suggest a correction</h2>
+    <blockquote id="review-quote"></blockquote>
+    <label for="review-text">Your suggestion</label>
+    <textarea id="review-text" rows="5" maxlength="800" required></textarea>
+    <p>GitHub will open in this tab with your draft ready to submit.</p>
+    <div class="review-actions">
+      <button id="cancel-review" type="button">Cancel</button>
+      <button type="submit">Continue to GitHub</button>
+    </div>
+  </form>
+</dialog>
+</body></html>
+""", encoding="utf-8")
+for name in ("style.css", "app.js", "handbook.pdf"):
+    shutil.copy(root / "web" / name, out / name)
+shutil.copytree(root / "images", out / "images", dirs_exist_ok=True)
