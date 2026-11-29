@@ -14,6 +14,14 @@ for word, encoded in (os.getenv("HANDBOOK_GRAPH_WORDS") or ""):gmatch("([^\t\n]+
   graph_words[word] = encoded
 end
 
+function Header(header)
+  -- The PDF uses secnumdepth=2: number chapters and subsections only.
+  if header.level > 2 and not header.classes:includes("unnumbered") then
+    header.classes:insert("unnumbered")
+  end
+  return header
+end
+
 function Span(span)
   local style = span.attributes.style or ""
   if style == "color: handbookWord" then

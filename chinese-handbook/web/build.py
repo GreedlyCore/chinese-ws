@@ -183,7 +183,9 @@ for stem, title in sections:
     source = macros + embed_diagrams(stem, (root / (stem + ".tex")).read_text(encoding="utf-8"), diagrams)
     source, phonetics = phonetics_tables(source)
     result = subprocess.run(
-        ["pandoc", "-f", "latex", "-t", "html5", "--mathml", f"--id-prefix={stem}-",
+        ["pandoc", "-f", "latex", "-t", "html5", "--mathml", "--number-sections",
+         f"--number-offset={int(re.match(r'chapter([0-9]+)', stem)[1]) - 1}",
+         f"--id-prefix={stem}-",
          "--lua-filter", str(root / "web" / "handbook.lua")],
         input=source, text=True, stdout=subprocess.PIPE, check=True, env=pandoc_env,
     )
