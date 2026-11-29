@@ -102,3 +102,32 @@ article { padding-inline: clamp(22px, 3vw, 48px); }
   color: #fff;
 }
 .example-cross { color: var(--cross); }
+
+:root {
+  --formula-bg: #eff6ff;
+  --formula-border: #28659b;
+  --formula-ink: #17324d;
+}
+:root[data-theme="dark"] {
+  --formula-bg: #172f42;
+  --formula-border: #75ace2;
+  --formula-ink: #d8ebff;
+}
+.grammar-formula {
+  width: fit-content;
+  min-width: min(22rem, 100%);
+  max-width: 100%;
+  margin-block: 1rem;
+  padding: 0.65em 1em;
+  border: 1px solid var(--formula-border);
+  border-inline-start-width: 4px;
+  border-radius: 6px;
+  background: var(--formula-bg);
+  color: var(--formula-ink);
+  overflow-x: auto;
+  font-size: 1.2em;
+  text-align: center;
+}
+.grammar-formula > :first-child { margin-block-start: 0; }
+.grammar-formula > :last-child { margin-block-end: 0; }
+.grammar-formula mjx-container[jax][display="true"] { margin: 0; }

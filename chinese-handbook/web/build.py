@@ -13,6 +13,7 @@ macros=r'''\newcommand{\pysyl}[2]{\textcolor{tone#1}{#2}}
 \newcommand{\badexample}[1]{#1\incorrectexample}
 \newcommand{\exceptiontag}[1]{\textcolor{handbookException}{\textbf{[E#1]}}}
 \newenvironment{note}{\begin{quote}\textcolor{handbookNoteMarker}{}\par}{\end{quote}}
+\newenvironment{formula}{\begin{quote}\textcolor{handbookFormulaMarker}{}\par}{\end{quote}}
 \newcommand{\rucue}[1]{#1}
 \newcommand{\aspirated}[1]{#1 ↑}
 \newcommand{\phoneticcell}[2]{#1 (#2)}

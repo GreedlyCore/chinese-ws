@@ -17,15 +17,21 @@ function Span(span)
   end
 end
 
+local block_attributes = {
+  ["color: handbookNoteMarker"] = pandoc.Attr("", {"handbook-note"}, {role = "note"}),
+  ["color: handbookFormulaMarker"] = pandoc.Attr("", {"grammar-formula"}),
+}
+
 function BlockQuote(quote)
-  -- The note environment puts an empty marker in its first paragraph.
+  -- The web macros mark each callout with an empty first paragraph.
   local first = quote.content[1]
   if not first or first.t ~= "Para" or #first.content ~= 1 then
     return
   end
   local marker = first.content[1]
-  if marker.t == "Span" and marker.attributes.style == "color: handbookNoteMarker" then
+  local attributes = marker.t == "Span" and block_attributes[marker.attributes.style]
+  if attributes then
     quote.content:remove(1)
-    return pandoc.Div(quote.content, pandoc.Attr("", {"handbook-note"}, {role = "note"}))
+    return pandoc.Div(quote.content, attributes)
   end
 end
