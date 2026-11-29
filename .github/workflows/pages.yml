@@ -7,8 +7,11 @@ on:
       - 'chinese-handbook/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
+  issues:
+    types: [opened, edited, closed, reopened, deleted]
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 concurrency:
@@ -22,6 +25,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'issues' && github.event.repository.default_branch || github.sha }}
       - name: Install handbook build tools
         run: |
           sudo apt-get update
@@ -34,6 +39,14 @@ jobs:
           mkdir -p site
           cp -a hanzi-graph/dist/. site/
           cp -a chinese-handbook/web/dist site/handbook
+      - name: Publish open handbook suggestions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" \
+            --jq '.[] | select(.pull_request == null and (.title | startswith("Handbook: "))) |
+              {number, title, body, state, user: {login: .user.login}}' |
+            jq -s '{checkedAt: (now * 1000 | floor), issues: .}' > site/handbook/suggestions.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

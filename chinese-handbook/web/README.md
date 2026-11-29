@@ -20,4 +20,5 @@ Hover over a highlight or focus it with the keyboard to read the suggestion
 and jump to the start of its passage. New reports include a subsection link
 and surrounding text to distinguish repeated quotes. Closed issues disappear
 when the page refreshes suggestions, including when returning to the tab.
-The page reads the first 100 open issues from GitHub's public API.
+GitHub Pages carries a copy of open suggestions when the public API reaches
+its rate limit. Issue changes trigger a deployment to refresh that copy.

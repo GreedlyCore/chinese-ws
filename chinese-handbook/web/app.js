@@ -333,14 +333,33 @@ function markSuggestions(content, suggestions) {
 }
 
 let feedbackVersion;
+let feedbackCheckedAt = 0;
 let refreshingFeedback = false;
+let retryGitHubAt = 0;
+
+async function fetchOpenSuggestions() {
+  if (Date.now() >= retryGitHubAt) {
+    try {
+      const response = await fetch(`https://api.github.com/repos/${repo}/issues?state=open&per_page=100`, {
+        cache: 'no-cache',
+      });
+      if (response.ok) return {checkedAt: Date.now(), issues: await response.json()};
+      const reset = Number(response.headers.get('X-RateLimit-Reset')) * 1000;
+      retryGitHubAt = Math.max(Date.now() + 120_000, reset);
+    } catch {
+      // Pages also serves a read-only copy of the open suggestions.
+    }
+  }
+  const snapshot = await fetch('suggestions.json', {cache: 'no-cache'});
+  if (!snapshot.ok) throw new Error('Suggestion snapshot unavailable');
+  return snapshot.json();
+}
 
 async function loadFeedback() {
-  const response = await fetch(`https://api.github.com/repos/${repo}/issues?state=open&per_page=100`, {
-    cache: 'no-cache',
-  });
-  if (!response.ok) throw new Error('GitHub Issues request failed');
-  const issues = (await response.json()).filter(issue => !issue.pull_request && issue.state === 'open');
+  const {issues: openIssues, checkedAt} = await fetchOpenSuggestions();
+  if (checkedAt < feedbackCheckedAt) return;
+  feedbackCheckedAt = checkedAt;
+  const issues = openIssues.filter(issue => !issue.pull_request && issue.state === 'open');
   const version = JSON.stringify(issues.map(({number, title, body, user}) => [number, title, body, user?.login]));
   if (version === feedbackVersion) return;
 
