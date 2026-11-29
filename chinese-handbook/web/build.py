@@ -6,9 +6,12 @@ out=pathlib.Path(__file__).resolve().parent/'dist'
 out.mkdir(exist_ok=True)
 macros=r'''\newcommand{\pysyl}[2]{\textcolor{tone#1}{#2}}
 \newcommand{\tablehanzi}[1]{#1}
-\newcommand{\goodexample}[1]{#1}
-\newcommand{\badexample}[1]{#1}
-\newcommand{\exceptiontag}[1]{[E#1]}
+\newcommand{\correctexample}{\textsuperscript{\textcolor{handbookCheck}{✓}}}
+\newcommand{\incorrectexample}{\textsuperscript{\textcolor{handbookCross}{×}}}
+\newcommand{\goodexample}[1]{#1\correctexample}
+\newcommand{\badexample}[1]{#1\incorrectexample}
+\newcommand{\exceptiontag}[1]{\textcolor{handbookException}{\textbf{[E#1]}}}
+\newenvironment{note}{\begin{quote}\textcolor{handbookNoteMarker}{}\par}{\end{quote}}
 \newcommand{\rucue}[1]{#1}
 \newcommand{\aspirated}[1]{#1 ↑}
 \newcommand{\phoneticcell}[2]{#1 (#2)}
@@ -27,19 +30,15 @@ for stem, title in sections:
         r'\\textit{Diagram available in the PDF edition.}', source, flags=re.S,
     )
     result = subprocess.run(
-        ["pandoc", "-f", "latex", "-t", "html5", "--mathjax", f"--id-prefix={stem}-"],
+        ["pandoc", "-f", "latex", "-t", "html5", "--mathjax", f"--id-prefix={stem}-",
+         "--lua-filter", str(root / "web" / "handbook.lua")],
         input=source, text=True, capture_output=True, check=True,
     )
-    # Pandoc emits the LaTeX color name as an inline style. Map it to the web palette.
-    chapter_body = re.sub(
-        r'<span\s+style="color:\s*tone([1-5]);?">', r'<span class="pinyin-tone-\1">',
-        result.stdout,
-    )
-    for anchor in re.findall(r'\bid="([^"]+)"', chapter_body):
+    for anchor in re.findall(r'\bid="([^"]+)"', result.stdout):
         anchors.setdefault(anchor.removeprefix(stem + "-"), []).append(anchor)
     chapters.append((stem, f"""
 <section id="{stem}" class="chapter" data-chapter="{stem}.html">
-  <div class="chapter-content">{chapter_body}</div>
+  <div class="chapter-content">{result.stdout}</div>
   <details class="feedback" hidden>
     <summary class="review-count"></summary>
     <div class="reviews"></div>
