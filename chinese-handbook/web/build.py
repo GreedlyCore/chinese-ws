@@ -4,7 +4,7 @@ import pathlib, re, subprocess, shutil
 root=pathlib.Path(__file__).resolve().parents[1]
 out=pathlib.Path(__file__).resolve().parent/'dist'
 out.mkdir(exist_ok=True)
-macros=r'''\newcommand{\pysyl}[2]{#2}
+macros=r'''\newcommand{\pysyl}[2]{\textcolor{tone#1}{#2}}
 \newcommand{\tablehanzi}[1]{#1}
 \newcommand{\goodexample}[1]{#1}
 \newcommand{\badexample}[1]{#1}
@@ -15,7 +15,9 @@ macros=r'''\newcommand{\pysyl}[2]{#2}
 '''
 sections=[('chapter0-intro','Introduction'),('chapter1','Phonetics'),('chapter2','Sentence construction'),('chapter3','Health and campus life'),('chapter4','Introductions and routines'),('chapter5','Chinese festivals'),('chapter6','Family')]
 sections = [(stem, title) for stem, title in sections if (root / (stem + ".tex")).exists()]
-nav = "".join(f'<a href="#{stem}">{title}</a>' for stem, title in sections)
+chapter_links = "\n        ".join(
+    f'<li><a href="#{stem}">{title}</a></li>' for stem, title in sections
+)
 chapters = []
 anchors = {}
 for stem, title in sections:
@@ -28,11 +30,16 @@ for stem, title in sections:
         ["pandoc", "-f", "latex", "-t", "html5", "--mathjax", f"--id-prefix={stem}-"],
         input=source, text=True, capture_output=True, check=True,
     )
-    for anchor in re.findall(r'\bid="([^"]+)"', result.stdout):
+    # Pandoc emits the LaTeX color name as an inline style. Map it to the web palette.
+    chapter_body = re.sub(
+        r'<span\s+style="color:\s*tone([1-5]);?">', r'<span class="pinyin-tone-\1">',
+        result.stdout,
+    )
+    for anchor in re.findall(r'\bid="([^"]+)"', chapter_body):
         anchors.setdefault(anchor.removeprefix(stem + "-"), []).append(anchor)
     chapters.append((stem, f"""
 <section id="{stem}" class="chapter" data-chapter="{stem}.html">
-  <div class="chapter-content">{result.stdout}</div>
+  <div class="chapter-content">{chapter_body}</div>
   <details class="feedback" hidden>
     <summary class="review-count"></summary>
     <div class="reviews"></div>
@@ -76,7 +83,13 @@ chapter_html = "".join(resolve_links(stem, content) for stem, content in chapter
   <button id="theme" type="button">☾ Night</button>
 </div></header>
 <main>
-  <aside><nav aria-label="Chapters">{nav}</nav></aside>
+  <aside>
+    <nav aria-label="Chapters">
+      <ul class="chapter-list">
+        {chapter_links}
+      </ul>
+    </nav>
+  </aside>
   <article>{chapter_html}</article>
 </main>
 <div id="selection" hidden><button id="suggest" type="button">Suggest a correction</button></div>
