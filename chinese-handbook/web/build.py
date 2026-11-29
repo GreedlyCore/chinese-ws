@@ -41,10 +41,6 @@ for stem, title in sections:
     chapters.append((stem, f"""
 <section id="{stem}" class="chapter" data-chapter="{stem}.html">
   <div class="chapter-content">{result.stdout}</div>
-  <details class="feedback" hidden>
-    <summary class="review-count"></summary>
-    <div class="reviews"></div>
-  </details>
 </section>"""))
     # Keep bookmarks and links in existing GitHub issues working.
     (out / (stem + ".html")).write_text(f"""<!doctype html>
@@ -101,6 +97,7 @@ asset_versions = {
   </aside>
   <article>{chapter_html}</article>
 </main>
+<div id="suggestion-popup" role="tooltip" hidden></div>
 <div id="selection" hidden><button id="suggest" type="button">Suggest a correction</button></div>
 <dialog id="review-dialog" aria-labelledby="review-heading">
   <form id="review-form">

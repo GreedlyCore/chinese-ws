@@ -11,8 +11,8 @@ redirect to the corresponding section.
 
 Select text and write a correction in the handbook, then continue in the same
 tab to submit the prefilled GitHub issue. Open issues whose title matches
-`Handbook: <chapter filename>` appear below that chapter. Supported
-browsers highlight uniquely matching quotes; edits, repeated text, whitespace,
-and browser support can prevent highlights from appearing. Closing an issue
-removes it from the open feedback list. GitHub's unauthenticated API limits and
-the first 100 issues constrain this prototype.
+`Handbook: <chapter filename>` highlight uniquely matching quotes in the text.
+Hover over a highlight or focus it with the keyboard to read the suggestion.
+Closing an issue removes its highlight. Edits or repeated passages can make a
+quote impossible to locate. The page reads the first 100 open issues from
+GitHub's public API.
