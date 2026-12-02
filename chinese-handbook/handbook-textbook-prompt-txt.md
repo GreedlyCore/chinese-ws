@@ -2,14 +2,16 @@
 
 Write a new LaTeX chapter for `chinese-handbook/`. Read `chapter0-intro.tex` for the reader conventions and the current `chapter2.tex`, `chapter3.tex`, and `chapter4.tex`, plus `preamble.tex`, `main.tex`, `README.md`, and the relevant lesson transcripts in `sources/` before drafting. The user's latest edits in Chapters 2 and 3 are the main style reference; use Chapter 4 for lesson-specific layouts. Preserve the user's wording, organization, and omissions when editing an existing chapter. Do not restore material just because an older version or this prompt once included it.
 
-Use the existing macros and environments. Add a new chapter to `main.tex` and update the README chapter list where appropriate. Build with `make pdf` from `chinese-handbook/` and resolve errors.
+Use the existing macros and environments. Add a new chapter to `main.tex` and update the README chapter list where appropriate. `main.tex` controls both editions' order and grouping. Put supplementary topics under Additional Material, starting with Festivals; keep source filenames and anchors stable when moving chapters. Build both editions with `python3 chinese-handbook/book.py build` from the workspace root and resolve errors.
+
+Keep all work local until Anton has checked the updated offline PDF and webpage and explicitly approved publishing those changes. Do not push commits/tags or trigger deployments automatically. Use `book.py preview` for local review and `book.py publish --dry-run` to prepare publication. Only run `book.py publish --reviewed` after explicit approval of the current content.
 
 ## Teaching style and organization
 
 - Write compact study notes in natural English. State the rule directly, show the pattern, then give examples. A short sentence can be enough; do not expand every point into a textbook paragraph.
 - Give each paragraph one useful point. Separate a second rule or contrast into its own short paragraph or list item so the reader can find it quickly.
 - Name headings after the Chinese construction or the question it answers: `不 + Adj vs. 不太 + Adj`, `Adj + 不 + Adj`, or `When Can 的 Be Omitted?`. Avoid elaborate category names when the pattern itself is clearer.
-- Use a formula box for a pattern worth remembering. Do not surround it with repeated labels such as “Structure”, “Affirmative structure”, and “Complete expression” when the heading already says what it is.
+- Use a formula box for a pattern worth remembering. Center all text and mathematics inside every `formula` block in the PDF and webpage. Do not surround it with repeated labels such as “Structure”, “Affirmative structure”, and “Complete expression” when the heading already says what it is.
 - Let examples demonstrate the rule. Use short comparisons such as 我很好 / 我身体很好, or a statement → question pair, rather than explaining every component again afterward.
 - Keep explanations next to the examples they explain. Use a small table for parallel forms or contrasts, a short list for separate rules, and numbered examples for sentences that need pinyin and translation. Do not pack several independent rules into one dense paragraph or table cell.
 - Do not repeat vocabulary glosses in prose. Keep translations when they clarify a sentence or a real difference in meaning. Do not require full pinyin and translation for every repeated fragment or review-table entry.
@@ -20,7 +22,7 @@ Use the existing macros and environments. Add a new chapter to `main.tex` and up
 
 1. Start with a descriptive `\section` and a stable, unique label. For lesson chapters, include the lesson title in teal and put the Chinese–pinyin–English vocabulary table near the beginning. List names or related words separately only when useful.
 2. Organize grammar into short subsections and subsubsections. Teach new rules where they belong; link to earlier grammar instead of reteaching it. Group small practical expressions and reminders under `Useful` when that matches the chapter.
-3. Include the lesson's dialogues or representative exchanges and suitable practice with answers. Follow the chapter's established review format: a mixed Practice Quiz, a compact Answer Key, and six Combined Examples for the grammar chapters. Do not force this structure onto a short culture chapter or other material that does not need it.
+3. Include suitable writing and speaking practice without blank writing space in the digital PDF. Put fixed answers and labelled sample responses in the book's final `answer-key.tex` appendix, with links from exercises. Under each answer-key heading, use \backtoexercise{exercise-label}{Practice Quiz} (or Lesson Exercises) to link back to the source section and its PDF page. Combined Examples should offer useful question-and-answer exchanges and “Your turn” prompts, retaining tone-colored pinyin and English. The webpage adds locally saved text-entry fields; do not put those controls into LaTeX. Do not force a grammar chapter's review structure onto short supplementary material.
 4. A `Grammar at a Glance` table is a review aid, not a second explanation of the whole chapter. Include or retain it where useful, using short reminders and examples. Its row names describe the grammar; they need not copy subsection titles. Keep its content consistent with the edited chapter and do not reintroduce explanations the user removed.
 
 ## Grammar, examples, and visual conventions
@@ -61,4 +63,4 @@ For example, keep a three-column row editable like this:
 
 Read the chapter as study notes: remove repetition, excessive headings, and explanations the examples already make clear. Check that quizzes, answer keys, summary tables, and cross-references agree with the current text. Check for missing or duplicate labels across all chapter files.
 
-Build the PDF and inspect affected pages for overflow, clipped text, awkward page breaks, and orphaned headings. Keep each Chinese example with its pinyin and translation; use `\Needspace` when needed. Preserve unrelated edits and do not reformat existing chapters wholesale unless requested.
+Build both editions and inspect affected pages for overflow, clipped text, awkward page breaks, orphaned headings, centered formulas, and working chapter/answer links. Verify web response persistence when changing exercises or controls. Keep each Chinese example with its pinyin and translation; use `\Needspace` when needed. Preserve unrelated edits and do not reformat existing chapters wholesale unless requested. Report local review paths and stop before publication until explicitly approved.

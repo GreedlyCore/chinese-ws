@@ -80,9 +80,7 @@ function draw() {
     shapes.push({type:'path',path:`M ${x1-5},${b.y-3} L ${x1},${b.y} L ${x1-5},${b.y+3}`,line:{color,width:1.4},layer:'below'});
     edgeX.push((x0+x1)/2);edgeY.push((a.y+b.y)/2);edgeText.push(esc(equation(e)));
     if(!overview && active(e)) {
-      // Place each label on its own incoming lane, just before the destination.
-      const t=e.source===selected?.82:.18,ty=t*t*(3-2*t);
-      annotations.push({x:x0+(x1-x0)*t,y:a.y+(b.y-a.y)*ty-13,text:esc([e.before?'+'+e.before+' before':'',e.after?'+'+e.after:''].filter(Boolean).join(' · ')),showarrow:false,xanchor:'center',font:{size:10,color:colorVar('--graph-label')},bgcolor:colorVar('--surface'),borderpad:3});
+      // The target word already shows which characters were added; omit redundant edge labels.
     }
   }
   for(const n of visible) {
@@ -90,7 +88,7 @@ function draw() {
     shapes.push({type:'rect',x0:p.x-p.w/2,x1:p.x+p.w/2,y0:p.y-p.h/2,y1:p.y+p.h/2,fillcolor:isSelected?colorVar('--graph-selected'):n.component?colorVar('--graph-component'):colorVar('--surface'),line:{color:isSelected?colorVar('--graph-active'):colorVar('--graph-border'),width:isSelected?1.8:1,dash:n.component?'dot':'solid'},layer:'below'});
   }
   groups.forEach(g=>{const p=pos.get(g[0].id);annotations.push({x:p.x,y:20,text:g[0].id.length===1?'CHARACTERS':g[0].id.length+' CHARACTERS',showarrow:false,font:{size:9,color:colorVar('--graph-heading')},yanchor:'top'});});
-  const trace={type:'scatter',mode:'markers+text',x:visible.map(n=>pos.get(n.id).x),y:visible.map(n=>pos.get(n.id).y-6),text:visible.map(n=>esc(n.id)),customdata:visible.map(n=>n.id),textposition:'middle center',textfont:{size:21,color:colorVar('--ink'),family:'Noto Sans CJK SC, Microsoft YaHei, sans-serif'},marker:{size:48,color:'rgba(0,0,0,0)'},hovertext:visible.map(n=>`${esc(n.id)}<br>${esc(n.pinyin)}<br>${esc(n.meaning)}<br>${n.component?'Appears inside a word':'Anki card'}`),hovertemplate:'%{hovertext}<extra></extra>'};
+  const trace={type:'scatter',mode:'markers+text',x:visible.map(n=>pos.get(n.id).x),y:visible.map(n=>pos.get(n.id).y-6),text:visible.map(n=>esc(n.id)),customdata:visible.map(n=>n.id),textposition:'middle center',textfont:{size:21,color:colorVar('--ink'),family:'Noto Sans CJK SC, Microsoft YaHei, sans-serif'},marker:{size:48,color:'rgba(0,0,0,0)'},hovertext:visible.map(n=>`${esc(n.meaning)}<br>${n.component?'Inside a word':'Anki card'}`),hovertemplate:'%{hovertext}<extra></extra>'};
   const readings={type:'scatter',mode:'text',x:visible.map(n=>pos.get(n.id).x),y:visible.map(n=>pos.get(n.id).y+17),text:visible.map(n=>esc(n.component?'inside a word':n.pinyin.length<25?n.pinyin:'Anki entry')),customdata:visible.map(n=>n.id),textfont:{size:10,color:colorVar('--graph-reading')},hoverinfo:'skip'};
   const edgeHover={type:'scatter',mode:'markers',x:edgeX,y:edgeY,marker:{size:14,color:'rgba(0,0,0,0)'},text:edgeText,hovertemplate:'%{text}<extra></extra>'};
   $('family-title').innerHTML=overview?'All connections':`${esc(selected)} <span>related entries</span>`;

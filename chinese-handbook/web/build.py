@@ -14,6 +14,7 @@ root=pathlib.Path(__file__).resolve().parents[1]
 out=pathlib.Path(__file__).resolve().parent/'dist'
 out.mkdir(exist_ok=True)
 macros=r'''\newcommand{\pysyl}[2]{\textcolor{tone#1}{#2}}
+\newcommand{\backtoexercise}[2]{\hyperref[#1]{Back to #2}.}
 \newcommand{\tablehanzi}[1]{\textcolor{handbookWord}{#1}}
 \newcommand{\graphword}[1]{\textcolor{handbookWord}{#1}}
 \newcommand{\correctexample}{\textsuperscript{\textcolor{handbookCheck}{✓}}}
@@ -162,8 +163,9 @@ chapter_titles = {
     "chapter2": "Sentence construction",
     "chapter3": "Health and campus life",
     "chapter4": "Introductions and routines",
-    "chapter5": "Chinese festivals",
+    "chapter5": "Festivals",
     "chapter6": "Family",
+    "answer-key": "Answer key",
 }
 version_source = (root / "version.tex").read_text(encoding="utf-8")
 version_match = re.search(r"\\newcommand\{\\handbookversion\}\{([0-9]+\.[0-9]+)\}", version_source)
@@ -171,23 +173,76 @@ if not version_match:
     raise ValueError("Invalid handbook version in version.tex")
 version = version_match.group(1)
 main_source = (root / "main.tex").read_text(encoding="utf-8")
-chapter_inputs = re.findall(r'^\s*\\input\{(chapter[^}/]+)\.tex\}', main_source, re.M)
-sections = [(stem, chapter_titles.get(stem, stem.title())) for stem in chapter_inputs]
-chapter_links = "\n        ".join(
-    f'<li><a href="#{stem}">{title}</a></li>' for stem, title in sections
-)
+sections = []
+section_groups = {}
+section_numbers = {}
+appendix_letters = {}
+group = None
+appendices = False
+main_number = -1
+appendix_number = 0
+structure = re.compile(r'\\part\*\{([^{}]+)\}|\\appendix\b|\\input\{([^}/]+)\.tex\}')
+for token in structure.finditer(main_source.split(r'\begin{document}', 1)[1]):
+    if token[1]:
+        group = token[1]
+    elif token[0] == r'\appendix':
+        appendices = True
+    else:
+        stem = token[2]
+        if stem == 'answer-key':
+            section_groups[stem] = None
+        else:
+            section_groups[stem] = group
+            if appendices:
+                if appendix_number >= 26:
+                    raise ValueError('More than 26 supplementary chapters are not supported')
+                appendix_letters[stem] = chr(ord('A') + appendix_number)
+                appendix_number += 1
+            else:
+                main_number += 1
+                section_numbers[stem] = main_number
+        chapter_source = (root / f'{stem}.tex').read_text(encoding='utf-8')
+        heading = re.search(r'\\section\*?\{([^{}]+)\}', chapter_source)
+        title = chapter_titles.get(stem, heading[1] if heading else stem.replace('-', ' ').title())
+        sections.append((stem, title))
+
+navigation = []
+previous_group = None
+for stem, title in sections:
+    group = section_groups[stem]
+    if group != previous_group:
+        if previous_group:
+            navigation.append('</ul></li>')
+        if group:
+            navigation.append(f'<li class="supplementary-group"><span>{escape(group)}</span><ul>')
+        previous_group = group
+    navigation.append(f'<li><a href="#{stem}">{escape(title)}</a></li>')
+if previous_group:
+    navigation.append('</ul></li>')
+chapter_links = '\n'.join(navigation)
 chapters = []
 anchors = {}
 diagrams = []
 for stem, title in sections:
     source = macros + embed_diagrams(stem, (root / (stem + ".tex")).read_text(encoding="utf-8"), diagrams)
+    # Page numbers and notebook instructions belong to the PDF edition.
+    source = source.replace(
+        "Write your answers in a notebook or a separate document, then practise saying them aloud.",
+        "Type your answers below, then practise saying them aloud.",
+    )
+    source = re.sub(r"in the answer key on page~\\pageref\{([^}]+)\}",
+                    r"in \\hyperref[\1]{the answer key}", source)
+    source = re.sub(r"page~\\pageref\{([^}]+)\}", r"\\hyperref[\1]{the answer key}", source)
     source, phonetics = phonetics_tables(source)
+    numbering = (["--number-sections", f"--number-offset={section_numbers[stem] - 1}"]
+                 if stem in section_numbers else [])
     result = subprocess.run(
-        ["pandoc", "-f", "latex", "-t", "html5", "--mathml", "--number-sections",
-         f"--number-offset={int(re.match(r'chapter([0-9]+)', stem)[1]) - 1}",
+        ["pandoc", "-f", "latex", "-t", "html5", "--mathml", *numbering,
+         f"--metadata=handbook-appendix:{appendix_letters.get(stem, '')}",
          f"--id-prefix={stem}-",
          "--lua-filter", str(root / "web" / "handbook.lua")],
-        input=source, text=True, stdout=subprocess.PIPE, check=True, env=pandoc_env,
+        input=source, text=True, stdout=subprocess.PIPE, check=True,
+        env={**pandoc_env, 'HANDBOOK_APPENDIX': appendix_letters.get(stem, '')},
     )
     chapter_body = result.stdout
     for number, table in enumerate(phonetics, 1):
@@ -219,7 +274,20 @@ def resolve_links(stem, content):
     return re.sub(r'href="#([^"]+)"', resolve, content)
 
 
-chapter_html = "".join(resolve_links(stem, content) for stem, content in chapters)
+body_parts = []
+previous_group = None
+for stem, content in chapters:
+    group = section_groups[stem]
+    if group != previous_group:
+        if previous_group:
+            body_parts.append('</section>')
+        if group:
+            body_parts.append(f'<section class="book-part" aria-label="{escape(group)}"><h1>{escape(group)}</h1>')
+        previous_group = group
+    body_parts.append(resolve_links(stem, content))
+if previous_group:
+    body_parts.append('</section>')
+chapter_html = ''.join(body_parts)
 asset_versions = {
     name: sha256((root / "web" / name).read_bytes()).hexdigest()[:12]
     for name in ("style.css", "app.js")

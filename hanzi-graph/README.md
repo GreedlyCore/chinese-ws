@@ -6,7 +6,7 @@ Use the small Night / Light button in the header to switch themes. Your choice i
 
 Search by Hanzi, pinyin (with or without tones), or meaning; press Enter to explore the first match. Click graph nodes or connection buttons to explore. Filter by deck, scroll to explore larger families, drag to pan, and use Reset view to restore the current family. Compact cards use curved connectors anchored to their edges; related words are ordered to reduce crossings.
 
-Data: 406 notes captured directly from Anki on 26 November 2026 (Shanghai time). After the configured exclusions, the graph contains 360 vocabulary entries, 560 nodes and 423 links. The saved snapshot is `data/anki-snapshot.json`; the page displays its capture time. This is an offline snapshot, not a live connection or a claim about review mastery. Only notes actually present in Anki are included. Refreshing reads Anki without changing it.
+The page displays the snapshot capture time and graph counts. A refresh stores the full Anki snapshot locally in `data/private/anki-snapshot.json`, which is ignored by Git. The builder excludes notes tagged `sensitive` and the configured ban-list entries before generating the public graph. This is an offline snapshot, not a live connection or a claim about review mastery. Only notes actually present in Anki are included. Refreshing reads Anki without changing it.
 
 Each Hanzi-only alternative on a vocabulary card becomes a node; sentence exercises and numeric slang are excluded. Characters within vocabulary are included even when they lack standalone cards; these are marked as components. Links mean adding a prefix or suffix to form a longer entry present in the snapshot. Intermediate known words are retained; redundant direct links are removed. This describes spelling connections, not etymology, radicals, or guaranteed semantic composition. Repeated characters are handled by position. Names are included and counted with words. Card meanings/hints are retained verbatim.
 
@@ -48,7 +48,7 @@ Plotly event reference: https://plotly.com/javascript/plotlyjs-events/
 ## Repository and hosting
 
 Python 3.10+ and its standard library are sufficient for rebuilding. Keep
-`data/anki-snapshot.json` for offline builds and `dist/` for static hosting.
+`data/private/anki-snapshot.json` locally for offline builds and `dist/` for static hosting.
 The generated pages contain the saved vocabulary snapshot; refreshing the snapshot
 and rebuilding updates both versions. Review the snapshot before publishing it.
 

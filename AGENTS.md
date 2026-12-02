@@ -14,6 +14,28 @@ existing export/edit/apply workflow to preserve existing notes and review histor
 
 # Handbook versions and source material
 
+## Review before publication
+
+Handbook changes must remain local until Anton has reviewed the updated offline
+PDF and webpage and explicitly authorizes pushing/publishing those changes.
+Builds, local previews, and validation are authorized; they do not authorize a
+Git push, tag push, GitHub Pages deployment, or other publication. Approval of
+an earlier release does not approve later edits. Do not publish automatically
+after implementing or testing a change. Use the handbook build/preview/publish
+commands documented in `chinese-handbook/README.md` and report the local review
+locations when work is ready. Prepare publication only for the reviewed content.
+
+## Shared book structure
+
+`chinese-handbook/main.tex` is the source of truth for chapter order and the
+Additional Material grouping in both editions. Keep stable source filenames and
+anchors when moving chapters. Festivals belongs under Additional Material,
+outside the numbered main lessons. Web-only response fields belong in the web
+layer, save locally in the reader's browser, and must not add writing space to
+the PDF. When structure changes, rebuild and check both editions and their links.
+Center all text and mathematics inside `\begin{formula}` blocks in both editions;
+enforce this in the shared PDF environment and web formula styling.
+
 Keep source/reference folders such as `chinese-handbook/sources/` local and out
 of Git commits. They are not needed for the website or PDF build.
 

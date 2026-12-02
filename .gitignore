@@ -5,6 +5,7 @@
 /presentations-chinese1/
 **/sources/
 /zzz/
+/anki-helper/
 
 # Python environments and caches
 __pycache__/

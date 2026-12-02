@@ -6,11 +6,10 @@
   \begin{titlepage}
     \thispagestyle{empty}
     \vspace*{23mm}
-    {\large\textcolor{teal}{MANDARIN CHINESE \quad / \quad BEGINNER HANDBOOK}}\\[15mm]
-    {\Huge\bfseries\color{navy} Chinese Grammar Handbook}\\[3mm]
-    {\LARGE\bfseries\color{navy} Beginner Chinese}\\[8mm]
-    {\large\color{gray} Phonetics, sentence patterns, and essential grammar}\\[13mm]
-    {\small\color{gray} Version \handbookversion}\\[4mm]
+    {\large\textcolor{teal}{BEGINNER LEVEL}}\\[15mm]
+    {\Huge\bfseries\color{navy} Chinese Grammar Handbook}\\[8mm]
+    {\large\color{gray} Phonetics and sentence patterns}\\[4mm]
+    {\small\color{gray} Version \handbookversion}\\[9mm]
     \textcolor{teal}{\rule{0.72\textwidth}{1.2pt}}\\[13mm]
     \vfill
     \begin{center}
@@ -18,7 +17,7 @@
     \end{center}
     \vfill
     \begin{center}
-      {\small\color{gray} Beijing, 2026\\[2mm] Made by: Anton Poliakov, with AI collaboration}
+      {\small\color{gray} Beijing, 2026\\[2mm] Made by: Anton Poliakov, 和 human reviewers, with AI collaboration}
     \end{center}
   \end{titlepage}
   \pagenumbering{roman}
@@ -33,6 +32,13 @@
   \input{chapter2.tex}
   \input{chapter3.tex}
   \input{chapter4.tex}
-  \input{chapter5.tex}
   \input{chapter6.tex}
+  \clearpage
+  \appendix
+  \part*{Additional Material}
+  \phantomsection
+  \addcontentsline{toc}{part}{Additional Material}
+  \fancyhead[R]{\small\textcolor{gray}{ADDITIONAL MATERIAL · \thesection}}
+  \input{chapter5.tex}
+  \input{answer-key.tex}
 \end{document}

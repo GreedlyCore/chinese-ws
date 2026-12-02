@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 import argparse, html, json, re, sys
 from shape_data import character_shapes
 ROOT=Path(__file__).resolve().parent
-SOURCE=ROOT/'data/anki-snapshot.json'
+SOURCE=ROOT/'data/private/anki-snapshot.json'
 BANLIST=ROOT/'banlist.txt'
 
 def read_banlist():
@@ -64,6 +64,8 @@ def build():
     hidden_deck_cards=0
     nodes={}; excluded=[]
     for nid,n in notes.items():
+        if any(tag.casefold() == 'sensitive' for tag in n.get('tags', [])):
+            continue
         cards=[c for c in n['cards'] if not deck_is_banned(c['deck'], banned_decks, baseline.get('root','Chinese'))]
         hidden_deck_cards += len(n['cards'])-len(cards)
         if not cards:

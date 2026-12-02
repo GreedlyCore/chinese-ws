@@ -24,6 +24,24 @@ header {
 .font-controls button:hover:not(:disabled) { background: var(--panel); }
 .font-controls button:disabled { cursor: default; opacity: 0.55; }
 .chapter-content { font-size: var(--handbook-text-size, 100%); }
+.practice-response { margin: 0.8em 0 1.4em; }
+.practice-response label { display: block; font-weight: 600; margin-bottom: 0.35em; }
+.practice-response textarea {
+  display: block;
+  width: 100%;
+  min-height: 6em;
+  padding: 0.7em;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+.practice-response textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.practice-response p { color: var(--muted); font-size: 0.875em; margin: 0.3em 0 0; }
+@media print { .practice-response { display: none; } }
 .chapter-content h1 { font-size: 2.2em; }
 .chapter-content > p { max-inline-size: 74ch; }
 .chapter-content p:has(> img[src^="diagrams/"]) {
@@ -60,6 +78,9 @@ main {
 }
 .chapter-list li + li { margin-top: 0.45rem; }
 .chapter-list li::marker { color: var(--green); }
+.supplementary-group > span { display: block; margin-top: 1em; font-weight: 600; }
+.supplementary-group > ul { padding-inline-start: 1.1rem; margin-top: 0.5em; }
+.book-part { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1rem; }
 .chapter-list a { text-decoration: none; }
 .chapter-list a:hover,
 .chapter-list a[aria-current="location"] { text-decoration: underline; }

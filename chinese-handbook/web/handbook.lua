@@ -14,7 +14,20 @@ for word, encoded in (os.getenv("HANDBOOK_GRAPH_WORDS") or ""):gmatch("([^\t\n]+
   graph_words[word] = encoded
 end
 
+local appendix = os.getenv("HANDBOOK_APPENDIX") or ""
+local appendix_subsection = 0
+
 function Header(header)
+  if appendix ~= "" and header.level <= 2 and not header.classes:includes("unnumbered") then
+    local number = appendix
+    if header.level == 2 then
+      appendix_subsection = appendix_subsection + 1
+      number = appendix .. "." .. appendix_subsection
+    end
+    header.content:insert(1, pandoc.Space())
+    header.content:insert(1, pandoc.Span(number, pandoc.Attr("", {"header-section-number"})))
+    header.classes:insert("unnumbered")
+  end
   -- The PDF uses secnumdepth=2: number chapters and subsections only.
   if header.level > 2 and not header.classes:includes("unnumbered") then
     header.classes:insert("unnumbered")
@@ -59,3 +72,10 @@ function BlockQuote(quote)
     return pandoc.Div(quote.content, attributes)
   end
 end
+
+return {
+  {Meta = function(meta)
+    appendix = pandoc.utils.stringify(meta["handbook-appendix"] or "")
+  end},
+  {Header = Header, Span = Span, BlockQuote = BlockQuote},
+}

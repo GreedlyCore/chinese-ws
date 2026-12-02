@@ -36,6 +36,8 @@
 \definecolor{tone3}{HTML}{1976D2}
 \definecolor{tone4}{HTML}{7B1FA2}
 \definecolor{tone5}{HTML}{666666}
+\newcommand{\backtoexercise}[2]{%
+  \noindent\hyperref[#1]{Back to \ref*{#1} #2 (page~\pageref*{#1})}.\par}
 \newcommand{\pysyl}[2]{\textcolor{tone#1}{#2}}
 
 \usepackage[most]{tcolorbox}
@@ -60,6 +62,7 @@
       (0.8,0.8)--(4.7,4.7) (0.8,4.7)--(4.7,0.8);}}}}
 \newtcolorbox{formula}{
   enhanced,breakable,
+  before upper=\centering,
   colback=paleBlue,colframe=blue!55!white,
   boxrule=0.55pt,arc=1.5mm,
   left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,

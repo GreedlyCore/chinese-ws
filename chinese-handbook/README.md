@@ -11,7 +11,10 @@ This project contains the LaTeX source and a standalone entry point. Build the r
 - `chapter2.tex` — Chapter 2: Sentence Construction, with review of lessons 2–6
 - `chapter3.tex` — Chapter 3: Health, Campus Life, and Questions (lesson 7)
 - `chapter4.tex` — Chapter 4: Introductions, Study, and Daily Routines (lesson 8)
-- `chapter5.tex` — Chapter 5: Culture page, covering six traditional Chinese festivals from a classroom slide
+- `chapter6.tex` — Chapter 5: Family, Work, and Age (lesson 9); stable source filename
+- `chapter5.tex` — Additional Material, A: Festivals; stable source filename
+- `answer-key.tex` — answers and model responses at the end of the book
+- `book.py` — build both editions, serve an offline preview, or explicitly publish reviewed changes
 - `handbook-textbook-prompt-txt.md` — structure and style prompt for future chapters
 - `build/main.pdf` — rendered handbook
 - `sources/` — page-by-page lecture and textbook transcriptions, visual OCR notes, ordered textbook photos, and vocabulary reference
@@ -30,6 +33,49 @@ This project contains the LaTeX source and a standalone entry point. Build the r
 - TikZ for the sentence-structure and distance diagrams (rendered directly as vector graphics)
 
 ## Build
+
+### Build and review both editions
+
+From the workspace root, run:
+
+```bash
+python3 chinese-handbook/book.py build
+python3 chinese-handbook/book.py preview
+```
+
+The build follows the chapter order and Additional Material grouping in `main.tex`,
+compiles the PDF, and assembles the complete website with working Hanzi graph links.
+Source filenames and existing anchors stay stable when chapters move. Printed
+chapter numbers follow book order; filenames do not determine numbering.
+
+Review the webpage at <http://127.0.0.1:8000/handbook/> and the PDF at
+<http://127.0.0.1:8000/handbook/handbook.pdf>. The files are also available at
+`build/offline/handbook/index.html` and `build/main.pdf`. Use the local server for
+web review so browser storage and links behave normally. Stop it with Ctrl+C;
+use `preview --port 8001` to choose another port.
+
+The command finds standard local TeX Live installations. If Pandoc is unavailable,
+it can use the existing Docker image `pandoc/core:3.6`; it does not download images
+or install dependencies automatically. The remaining build requirements still apply.
+
+Builds and previews never commit, push, or publish. After **Anton has checked both
+offline editions and explicitly approved the current changes**, commit only the
+reviewed changes and use:
+
+```bash
+python3 chinese-handbook/book.py publish --dry-run
+# Only after explicit review and publication approval:
+python3 chinese-handbook/book.py publish --reviewed
+```
+
+The dry run makes no remote calls. Publication verifies the source/output hashes
+from the local build, requires a clean worktree on `main`, and pushes `HEAD` to
+`origin/main`. The existing GitHub Pages workflow builds and deploys both editions.
+It does not stage files, create commits, or push tags. Apply the release-version
+policy below when preparing a release; obtain approval before pushing its tag too.
+If sources or review output change, build and review again before publishing.
+
+### PDF-only build
 
 On Ubuntu 22.04, install the required TeX Live packages first:
 
@@ -74,11 +120,12 @@ access was unavailable. No Anki notes, media, or scheduling data were changed.
 
 ## Chapter review sections
 
-Chapters 3 and 4 retain their lesson exercises and answers and now also end
-with a Practice Quiz and Combined Examples, matching Chapter 2: eight mixed
-grammar questions with a compact answer table, followed by six integrated
-examples with tone-colored pinyin and English translations. The examples
-reuse each chapter’s vocabulary and previously taught words.
+Grammar chapters include mixed practice and combined examples. Chapter 2 uses
+eight writing/speaking tasks and seven everyday exchanges with personal follow-up
+prompts, tone-colored pinyin, and English. No blank writing space is added to
+the digital PDF. All exercise keys are grouped by chapter at the end of the book;
+open tasks have labelled sample responses. The webpage provides locally saved
+text-entry fields beneath exercises and “Your turn” prompts.
 
 ## Correct and incorrect example markers
 
@@ -97,3 +144,5 @@ qualifications. Ordinary examples and neutral contrasts need no marker.
 Correction exercises show crosses and their corrected answers show checks;
 multiple-choice options stay unmarked so the quiz still works.
 The reader legend and MW/Adj abbreviation guide appear in Chapter 0.
+
+Lesson 9 was checked against all 41 lecture slides and the ten textbook photos (pp. 69–78). The handbook adapts the picture and role-play exercises. The paired listening activity uses the learner’s own family description. The original p. 78 listening answers require a recording that was not supplied.

@@ -1,5 +1,11 @@
 # Handbook website
 
+For normal local work, run `python3 chinese-handbook/book.py build` from the
+workspace root to build both editions, then `python3 chinese-handbook/book.py preview`.
+Review at <http://127.0.0.1:8000/handbook/>. Keep changes local until Anton has
+reviewed both updated editions and explicitly approved publication; see the
+parent README for the separate publishing command. No build or preview publishes.
+
 Run `python3 chinese-handbook/web/build.py` from the workspace root with
 Python 3, Pandoc, XeLaTeX, latexmk, the handbook fonts, and pdftocairo installed.
 The build publishes the chapters listed in `main.tex`, renders the TikZ diagrams
@@ -25,6 +31,17 @@ the exact release commit.
 
 All chapters are on one page with links in the sidebar. Older chapter URLs
 redirect to the corresponding section.
+The input order and `Additional Material` grouping come from `main.tex`.
+Festivals is supplementary chapter A; source filenames and anchors remain stable.
+Formula text is centered in both editions.
+
+Quiz questions, lesson exercises, and combined examples with a “Your turn”
+prompt have labelled text areas for typed responses. Answers save automatically
+in this browser's local storage and return after a refresh; they are not submitted
+or synced between devices. Clearing a field removes its saved answer. If storage
+is unavailable or full, the field shows a message asking the reader to copy their
+answer before leaving. Edited prompts get separate storage keys so an old answer
+is not shown under a different task. The answer-key appendix is linked in the sidebar.
 
 Vocabulary that exists in the public graph links to the corresponding word.
 Use `\graphword{词}` to link a word within an example sentence. Standalone

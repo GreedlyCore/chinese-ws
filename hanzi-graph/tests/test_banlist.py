@@ -35,7 +35,8 @@ class BanlistTest(unittest.TestCase):
                             cards=[dict(deck=d) for d in decks])
             notes = {'1': note('公园', [hidden]), '2': note('火车', [hidden+'::Nested']),
                      '3': note('银行', [hidden, 'Chinese::Allowed']),
-                     '4': note('学校', [hidden+'-extra']), '5': note('你好', ['Chinese::Allowed'])}
+                     '4': note('学校', [hidden+'-extra']), '5': note('你好', ['Chinese::Allowed']),
+                     '6': {**note('私人', ['Chinese::Allowed']), 'tags': ['Sensitive']}}
             source.write_text(json.dumps(dict(root='Chinese', notes=notes, capturedAt='2026-11-12T00:00:00+00:00')))
             chars = set(''.join(n['fields']['Front'] for n in notes.values()))
             (root/'data/ids.txt').write_text('\n'.join(f'U+{ord(c):X}\t{c}\t{c}' for c in chars))
@@ -48,6 +49,7 @@ class BanlistTest(unittest.TestCase):
             self.assertEqual(set(nodes), {'银行', '银', '行', '学校', '学', '校'})
             self.assertEqual(nodes['银行']['decks'], ['Allowed'])
             self.assertEqual(nodes['银行']['noteIds'], ['3'])
+            self.assertNotIn('私人', json.dumps(out, ensure_ascii=False))
             self.assertEqual(out['meta']['hiddenDeckNoteCount'], 2)
             self.assertEqual(out['meta']['hiddenDeckCardCount'], 3)
             self.assertEqual(set(out['shapes']), set('银行学校'))

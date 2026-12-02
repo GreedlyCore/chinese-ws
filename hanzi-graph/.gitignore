@@ -6,5 +6,6 @@ __pycache__/
 /.openai/
 /backups/
 /banlist.txt
+/data/private/
 
 # Keep data/ and dist/: offline rebuild input and published website.

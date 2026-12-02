@@ -43,6 +43,95 @@ fontSmaller.onclick = () => changeFontSize(-1);
 fontLarger.onclick = () => changeFontSize(1);
 applyFontSize();
 
+function addPracticeResponses() {
+  // Include the prompt in each key so edits never attach an old answer to a new task.
+  function promptHash(text) {
+    let hash = 2166136261;
+    for (const character of text.normalize('NFC').replace(/\s+/g, ' ').trim()) {
+      hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
+    }
+    return (hash >>> 0).toString(16);
+  }
+
+  function addResponse(after, identity, prompt, labelText) {
+    const id = `response-${identity}`;
+    const key = `handbook-response:v1:${identity}:${promptHash(prompt)}`;
+    const container = document.createElement('div');
+    container.className = 'practice-response';
+    const label = document.createElement('label');
+    label.htmlFor = id;
+    label.textContent = labelText;
+    const field = document.createElement('textarea');
+    field.id = id;
+    field.rows = 3;
+    field.spellcheck = false;
+    field.setAttribute('aria-describedby', `${id}-status`);
+    const status = document.createElement('p');
+    status.id = `${id}-status`;
+    status.setAttribute('role', 'status');
+    status.textContent = 'Saved automatically in this browser. Answers stay on this device.';
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved !== null) field.value = saved;
+    } catch {
+      status.textContent = 'Browser storage is unavailable. Copy your answer before leaving this page.';
+    }
+    field.addEventListener('input', () => {
+      try {
+        if (field.value) localStorage.setItem(key, field.value);
+        else localStorage.removeItem(key);
+        status.textContent = 'Saved in this browser. Answers stay on this device.';
+      } catch {
+        status.textContent = 'Could not save your answer. Copy it before leaving this page.';
+      }
+    });
+    container.append(label, field, status);
+    after.insertAdjacentElement(after.matches('li') ? 'beforeend' : 'afterend', container);
+  }
+
+  for (const chapter of chapters) {
+    const content = chapter.querySelector('.chapter-content');
+    for (const heading of content.querySelectorAll(':scope > h2')) {
+      const title = heading.textContent.replace(/^\s*[\d.]+\s*/, '').trim();
+      const exerciseSection = title === 'Practice Quiz' || title === 'Lesson Exercises';
+      const examplesSection = title === 'Combined Examples';
+      if (!exerciseSection && !examplesSection) continue;
+      let subsection = heading.id;
+      let itemNumber = 0;
+      for (let block = heading.nextElementSibling; block && !block.matches('h1, h2'); block = block.nextElementSibling) {
+        if (block.matches('h3')) {
+          subsection = block.id;
+          itemNumber = 0;
+        }
+        if (block.matches('ol')) {
+          for (const item of block.children) {
+            if (!item.matches('li')) continue;
+            itemNumber += 1;
+            const prompt = examplesSection
+              ? [...item.querySelectorAll('p')].find(p => p.textContent.trim().startsWith('Your turn:'))
+              : item;
+            if (prompt) addResponse(item, `${subsection}-${itemNumber}`, prompt.textContent,
+              examplesSection ? `Your response — exchange ${itemNumber}` : `Your answer — question ${itemNumber}`);
+          }
+        } else if (exerciseSection && block.matches('p') && /^\d+\.\s/.test(block.querySelector(':scope > strong')?.textContent || '')) {
+          // Chapters 3 and 4 use separate paragraphs for each numbered quiz question.
+          let last = block;
+          let prompt = block.textContent;
+          while (last.nextElementSibling && !last.nextElementSibling.matches('h1, h2, h3') &&
+                 !/^\d+\.\s/.test(last.nextElementSibling.querySelector(':scope > strong')?.textContent || '')) {
+            last = last.nextElementSibling;
+            prompt += ` ${last.textContent}`;
+          }
+          itemNumber += 1;
+          addResponse(last, `${subsection}-${itemNumber}`, prompt, `Your answer — question ${itemNumber}`);
+        }
+      }
+    }
+  }
+}
+
+addPracticeResponses();
+
 function updateChapterLink() {
   const target = document.getElementById(location.hash.slice(1));
   const chapter = target?.closest('.chapter') || chapters[0];
@@ -64,7 +153,8 @@ let draft;
 document.addEventListener('selectionchange', () => {
   if (dialog.open) return;
   const selection = window.getSelection();
-  const chapter = selection?.anchorNode?.parentElement?.closest('.chapter-content');
+  const anchor = selection?.anchorNode?.parentElement;
+  const chapter = anchor?.closest('.practice-response') ? null : anchor?.closest('.chapter-content');
   const quote = selection?.toString().trim();
   selected = quote && chapter?.contains(selection.focusNode)
     ? {quote, chapter: chapter.closest('.chapter'), range: selection.getRangeAt(0).cloneRange()} : null;
@@ -116,7 +206,7 @@ function passageSelector(chapter, range) {
 
   function contextText(part) {
     const copy = part.cloneContents();
-    copy.querySelectorAll(mathSelector).forEach(math => math.remove());
+    copy.querySelectorAll(`${mathSelector}, .practice-response`).forEach(element => element.remove());
     return normalizeQuote(copy.textContent);
   }
 
@@ -230,7 +320,7 @@ function indexPassages(content) {
   while (walker.nextNode()) {
     const node = walker.currentNode;
     // A pasted quote can omit math glyphs and the raised example markers.
-    if (node.parentElement.closest(mathSelector)) continue;
+    if (node.parentElement.closest(`${mathSelector}, .practice-response`)) continue;
     const offsets = [];
     const start = text.length;
     for (const match of node.data.matchAll(/[^\s✓×]/g)) {
