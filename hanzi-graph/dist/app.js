@@ -2,12 +2,15 @@
 const D = window.HANZI_DATA;
 const nodes = new Map(D.nodes.map(n => [n.id, n]));
 const $ = id => document.getElementById(id);
+const scopeControl = $('connection-scope');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const degree = id => D.edges.filter(e => e.source === id || e.target === id).length;
 const requestedWord = new URLSearchParams(location.search).get('word');
 let selected = nodes.has(requestedWord) ? requestedWord : nodes.has('学') ? '学' : D.nodes[0].id;
 let overview = false;
+let connectionScope = 'local';
 const eligible = n => !$('deck').value || n.decks.includes($('deck').value) || (n.component && D.nodes.some(w => w.id.includes(n.id) && w.decks.includes($('deck').value)));
+const localConnections = () => Boolean($('deck').value) && connectionScope === 'local';
 const fold = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s/g,'');
 function library() {
   const q = fold($('search').value.trim());
@@ -28,13 +31,19 @@ function scopedEdges(list) {
   return edges;
 }
 function equation(e) {return `${e.before ? e.before+' + ' : ''}${e.source}${e.after ? ' + '+e.after : ''} → ${e.target}`;}
+function graphEdges(visible) {
+  if (localConnections()) return scopedEdges(visible);
+  const ids = new Set(visible.map(n => n.id));
+  return D.edges.filter(e => ids.has(e.source) && ids.has(e.target));
+}
 function detail() {
   const n = nodes.get(selected);
-  const edges = scopedEdges(D.nodes.filter(eligible)).filter(e => e.source === selected || e.target === selected);
+  const edges = graphEdges(family(false)).filter(e => e.source === selected || e.target === selected);
   $('detail').innerHTML = `<div class="eyebrow">${n.component ? 'APPEARS INSIDE AN ANKI WORD' : 'ANKI CARD'}</div><div class="big" lang="zh">${esc(n.id)}</div><div class="pinyin">${esc(n.pinyin)}</div><div class="meaning">${esc(n.meaning)}</div><span class="chip">${n.component ? 'No standalone card' : n.id.length === 1 ? 'Character card' : 'Vocabulary card'}</span>${n.decks.map(d=>`<small>${esc(d)}</small>`).join('')}<hr><div class="eyebrow">CONNECTIONS</div><div class="relations">${edges.length ? edges.map(e => `<button class="connection" data-id="${esc(e.source === selected ? e.target : e.source)}">${esc(equation(e))}<small>${esc(nodes.get(e.target).meaning)}</small></button>`).join('') : '<p class="empty">No related entries in this deck.</p>'}</div>${n.hint ? `<hr><div class="eyebrow">CARD HINT</div><p class="hint">${esc(n.hint)}</p>` : ''}`;
 }
-function family() {
-  return D.nodes.filter(n => eligible(n) && (overview || n.id.includes(selected) || selected.includes(n.id)));
+function family(showAll = overview) {
+  return D.nodes.filter(n => (!localConnections() || eligible(n)) &&
+    (showAll || n.id.includes(selected) || selected.includes(n.id)));
 }
 // Use one coordinate unit per CSS pixel. Node rectangles and connector ends
 // share the same geometry, including after zooming or resizing.
@@ -63,8 +72,7 @@ function arrange(visible, edges) {
 function draw() {
   if (!window.Plotly) {$('graph').textContent = 'Plotly is missing. Keep plotly.min.js beside this page, or open Hanzi-Words.html.';return;}
   const style=getComputedStyle(document.documentElement),colorVar=name=>style.getPropertyValue(name).trim();
-  const visible=family(),ids=new Set(visible.map(n=>n.id));
-  const edges=$('deck').value?scopedEdges(visible):D.edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
+  const visible=family(),edges=graphEdges(visible);
   const {positions:pos,groups,width,height}=arrange(visible,edges);
   const viewport=$('graph').parentElement;
   const available=Math.max(300,viewport.clientWidth||700);
@@ -111,6 +119,7 @@ function choose(id) {
   selected = id;
   overview = false;
   rememberWord();
+  updateConnectionControl();
   library();
   detail();
   draw();
@@ -122,11 +131,27 @@ $('source').textContent=`${D.meta.source} · ${D.meta.noteCount} notes`;
 $('source').title=`${D.meta.excludedCount} sentence, exercise, numeric, or mixed-text entries omitted. Components without cards are marked. Only notes captured from Anki are included. Pinyin and meanings are copied from your cards. This is character addition, not historical etymology.`;
 $('search').addEventListener('input',library);
 $('search').addEventListener('keydown',e=>{if(e.key==='Enter'){const match=$('library-list').querySelector('[data-id]');if(match)choose(match.dataset.id);}});
-$('deck').addEventListener('change', () => {
+function returnToStartingDeck() {
   if (!eligible(nodes.get(selected))) {
     selected = D.nodes.filter(eligible).sort((a, b) => degree(b.id) - degree(a.id))[0]?.id || selected;
     rememberWord();
   }
+}
+function updateConnectionControl() {
+  if (!scopeControl) return;
+  scopeControl.disabled = !$('deck').value;
+  scopeControl.value = scopeControl.disabled ? 'global' : connectionScope;
+}
+$('deck').addEventListener('change', () => {
+  returnToStartingDeck();
+  updateConnectionControl();
+  library();
+  detail();
+  draw();
+});
+scopeControl?.addEventListener('change', () => {
+  connectionScope = scopeControl.value;
+  if (localConnections()) returnToStartingDeck();
   library();
   detail();
   draw();
@@ -146,6 +171,6 @@ function applyTheme(dark,save=false){
 }
 applyTheme(document.documentElement.dataset.theme==='dark');
 $('theme-toggle').addEventListener('click',()=>{applyTheme(document.documentElement.dataset.theme!=='dark',true);draw();});
-library();detail();draw();
+updateConnectionControl();library();detail();draw();
 // Narrow bridge used by the character comparison tab.
 window.exploreWordCharacter = choose;

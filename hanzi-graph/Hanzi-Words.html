@@ -56,11 +56,42 @@ main:has(#overview-panel:not([hidden])){max-width:none;padding-inline:clamp(12px
 @media(max-width:1100px){#character-summary{grid-template-columns:1fr}.character-selected{gap:20px}.decomposition{padding:20px}}
 @media(max-width:650px){#character-summary{gap:18px}.decomposition{padding:16px}.component-equation{gap:8px;flex-wrap:wrap}.component-parts{flex-basis:100%;gap:8px}.component-tile{flex-basis:80px}.component-symbol{font-size:36px}}
 .view-tabs a{border:1px solid var(--line);border-radius:7px;padding:9px 18px;background:var(--surface);color:var(--ink);text-decoration:none}.view-tabs a:hover{background:var(--hover)}
+
+.starting-deck-label {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.starting-deck-label + select { margin-top: 4px; }
+.graph-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 0 24px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.graph-scope select {
+  width: auto;
+  margin: 0;
+  padding: 5px 8px;
+}
+@media (max-width: 650px) {
+  .graph-scope { padding-inline: 16px; }
+}
 </style></head>
 <body><header><a class="brand" href="./"><span class="seal">字</span> Hanzi <span class="arrow">→</span> Words</a><div class="header-actions"><span class="tag">ANKI SNAPSHOT</span><button id="theme-toggle" type="button" aria-label="Switch to night theme" aria-pressed="false" title="Switch to night theme">☾ Night</button></div></header>
 <main><nav class="view-tabs" aria-label="Explore vocabulary"><button id="words-tab" aria-pressed="true" aria-controls="words-panel">Words</button><button id="characters-tab" aria-pressed="false" aria-controls="characters-panel">Characters</button><button id="sound-tab" aria-pressed="false" aria-controls="characters-panel">Similar sound</button><button id="overview-tab" aria-pressed="false" aria-controls="overview-panel">Overview</button><a href="https://greedlycore.github.io/chinese-ws/handbook/">Handbook</a></nav><div id="words-panel"><section class="intro"><div><div class="eyebrow">WORDS IN YOUR ANKI DECKS</div><h1>Start with a character.<br>Find related words.</h1><p>See where each character appears in your saved vocabulary.</p></div><div id="stats" class="stats"></div></section>
-<section class="workspace"><aside class="library"><label for="search" class="eyebrow">FIND A STARTING POINT</label><input id="search" type="search" placeholder="Hanzi, pinyin, or meaning…" autocomplete="off"><label class="sr" for="deck">Deck</label><select id="deck"><option value="">All decks</option></select><div class="list-heading"><span id="list-title">CHARACTERS</span><span id="list-count"></span></div><div id="library-list" role="list" aria-label="Vocabulary"></div></aside>
-<div class="canvas"><div class="canvas-head"><div><span class="eyebrow">RELATED WORDS</span><h2 id="family-title">学 <span>related entries</span></h2></div><button id="overview">All connections</button><button id="reset" title="Reset graph view">Reset view ↗</button></div><div class="legend"><span><i class="dot green"></i>Anki card</span><span><i class="dot hollow"></i>Appears inside a word</span><span>→ add characters</span></div><div class="graph-viewport" tabindex="0" role="region" aria-label="Scrollable word graph"><div id="graph" aria-label="Interactive graph of characters growing into words"></div></div><div class="graph-foot"><span>Click a word to explore · scroll for more · drag to pan</span><span id="shown" aria-live="polite"></span></div></div>
+<section class="workspace"><aside class="library"><label for="search" class="eyebrow">FIND A STARTING POINT</label><input id="search" type="search" placeholder="Hanzi, pinyin, or meaning…" autocomplete="off"><label class="starting-deck-label" for="deck">Starting deck</label><select id="deck"><option value="">All decks</option></select><div class="list-heading"><span id="list-title">CHARACTERS</span><span id="list-count"></span></div><div id="library-list" role="list" aria-label="Vocabulary"></div></aside>
+<div class="canvas"><div class="canvas-head"><div><span class="eyebrow">RELATED WORDS</span><h2 id="family-title">学 <span>related entries</span></h2></div><button id="overview">All connections</button><button id="reset" title="Reset graph view">Reset view ↗</button></div><div class="graph-scope">
+  <label for="connection-scope">Graph connections</label>
+  <select id="connection-scope">
+    <option value="local">Selected deck</option>
+    <option value="global">All decks</option>
+  </select>
+</div><div class="legend"><span><i class="dot green"></i>Anki card</span><span><i class="dot hollow"></i>Appears inside a word</span><span>→ add characters</span></div><div class="graph-viewport" tabindex="0" role="region" aria-label="Scrollable word graph"><div id="graph" aria-label="Interactive graph of characters growing into words"></div></div><div class="graph-foot"><span>Click a word to explore · scroll for more · drag to pan</span><span id="shown" aria-live="polite"></span></div></div>
 <aside id="detail" class="detail" aria-live="polite"></aside></section>
 </div><section id="characters-panel" hidden aria-labelledby="characters-heading">
 <div class="intro"><div><div class="eyebrow">CHARACTERS IN YOUR COLLECTION</div><h1 id="characters-heading">Find a familiar shape.</h1><p id="character-intro">Select a character to find its closest shapes in your collection.</p></div><div id="character-coverage" class="stats"></div></div>
@@ -120,12 +151,15 @@ return Plotly;
 const D = window.HANZI_DATA;
 const nodes = new Map(D.nodes.map(n => [n.id, n]));
 const $ = id => document.getElementById(id);
+const scopeControl = $('connection-scope');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const degree = id => D.edges.filter(e => e.source === id || e.target === id).length;
 const requestedWord = new URLSearchParams(location.search).get('word');
 let selected = nodes.has(requestedWord) ? requestedWord : nodes.has('学') ? '学' : D.nodes[0].id;
 let overview = false;
+let connectionScope = 'local';
 const eligible = n => !$('deck').value || n.decks.includes($('deck').value) || (n.component && D.nodes.some(w => w.id.includes(n.id) && w.decks.includes($('deck').value)));
+const localConnections = () => Boolean($('deck').value) && connectionScope === 'local';
 const fold = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s/g,'');
 function library() {
   const q = fold($('search').value.trim());
@@ -146,13 +180,19 @@ function scopedEdges(list) {
   return edges;
 }
 function equation(e) {return `${e.before ? e.before+' + ' : ''}${e.source}${e.after ? ' + '+e.after : ''} → ${e.target}`;}
+function graphEdges(visible) {
+  if (localConnections()) return scopedEdges(visible);
+  const ids = new Set(visible.map(n => n.id));
+  return D.edges.filter(e => ids.has(e.source) && ids.has(e.target));
+}
 function detail() {
   const n = nodes.get(selected);
-  const edges = scopedEdges(D.nodes.filter(eligible)).filter(e => e.source === selected || e.target === selected);
+  const edges = graphEdges(family(false)).filter(e => e.source === selected || e.target === selected);
   $('detail').innerHTML = `<div class="eyebrow">${n.component ? 'APPEARS INSIDE AN ANKI WORD' : 'ANKI CARD'}</div><div class="big" lang="zh">${esc(n.id)}</div><div class="pinyin">${esc(n.pinyin)}</div><div class="meaning">${esc(n.meaning)}</div><span class="chip">${n.component ? 'No standalone card' : n.id.length === 1 ? 'Character card' : 'Vocabulary card'}</span>${n.decks.map(d=>`<small>${esc(d)}</small>`).join('')}<hr><div class="eyebrow">CONNECTIONS</div><div class="relations">${edges.length ? edges.map(e => `<button class="connection" data-id="${esc(e.source === selected ? e.target : e.source)}">${esc(equation(e))}<small>${esc(nodes.get(e.target).meaning)}</small></button>`).join('') : '<p class="empty">No related entries in this deck.</p>'}</div>${n.hint ? `<hr><div class="eyebrow">CARD HINT</div><p class="hint">${esc(n.hint)}</p>` : ''}`;
 }
-function family() {
-  return D.nodes.filter(n => eligible(n) && (overview || n.id.includes(selected) || selected.includes(n.id)));
+function family(showAll = overview) {
+  return D.nodes.filter(n => (!localConnections() || eligible(n)) &&
+    (showAll || n.id.includes(selected) || selected.includes(n.id)));
 }
 // Use one coordinate unit per CSS pixel. Node rectangles and connector ends
 // share the same geometry, including after zooming or resizing.
@@ -181,8 +221,7 @@ function arrange(visible, edges) {
 function draw() {
   if (!window.Plotly) {$('graph').textContent = 'Plotly is missing. Keep plotly.min.js beside this page, or open Hanzi-Words.html.';return;}
   const style=getComputedStyle(document.documentElement),colorVar=name=>style.getPropertyValue(name).trim();
-  const visible=family(),ids=new Set(visible.map(n=>n.id));
-  const edges=$('deck').value?scopedEdges(visible):D.edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
+  const visible=family(),edges=graphEdges(visible);
   const {positions:pos,groups,width,height}=arrange(visible,edges);
   const viewport=$('graph').parentElement;
   const available=Math.max(300,viewport.clientWidth||700);
@@ -229,6 +268,7 @@ function choose(id) {
   selected = id;
   overview = false;
   rememberWord();
+  updateConnectionControl();
   library();
   detail();
   draw();
@@ -240,11 +280,27 @@ $('source').textContent=`${D.meta.source} · ${D.meta.noteCount} notes`;
 $('source').title=`${D.meta.excludedCount} sentence, exercise, numeric, or mixed-text entries omitted. Components without cards are marked. Only notes captured from Anki are included. Pinyin and meanings are copied from your cards. This is character addition, not historical etymology.`;
 $('search').addEventListener('input',library);
 $('search').addEventListener('keydown',e=>{if(e.key==='Enter'){const match=$('library-list').querySelector('[data-id]');if(match)choose(match.dataset.id);}});
-$('deck').addEventListener('change', () => {
+function returnToStartingDeck() {
   if (!eligible(nodes.get(selected))) {
     selected = D.nodes.filter(eligible).sort((a, b) => degree(b.id) - degree(a.id))[0]?.id || selected;
     rememberWord();
   }
+}
+function updateConnectionControl() {
+  if (!scopeControl) return;
+  scopeControl.disabled = !$('deck').value;
+  scopeControl.value = scopeControl.disabled ? 'global' : connectionScope;
+}
+$('deck').addEventListener('change', () => {
+  returnToStartingDeck();
+  updateConnectionControl();
+  library();
+  detail();
+  draw();
+});
+scopeControl?.addEventListener('change', () => {
+  connectionScope = scopeControl.value;
+  if (localConnections()) returnToStartingDeck();
   library();
   detail();
   draw();
@@ -264,7 +320,7 @@ function applyTheme(dark,save=false){
 }
 applyTheme(document.documentElement.dataset.theme==='dark');
 $('theme-toggle').addEventListener('click',()=>{applyTheme(document.documentElement.dataset.theme!=='dark',true);draw();});
-library();detail();draw();
+updateConnectionControl();library();detail();draw();
 // Narrow bridge used by the character comparison tab.
 window.exploreWordCharacter = choose;
 </script><script>'use strict';

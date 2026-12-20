@@ -20,14 +20,15 @@ for license_name in ('IDS-LICENSE.txt', 'DICTIONARY-LICENSE.txt', 'DICTIONARY-GP
     license_data = base64.b64encode((dist/license_name).read_bytes()).decode('ascii')
     page = page.replace('href="' + license_name + '"',
                         'href="data:text/plain;base64,' + license_data + '" download="' + license_name + '"')
-page = page.replace('<link rel="stylesheet" href="style.css">', '<style>' + (dist / 'style.css').read_text() + '</style>')
+page = re.sub(r'<link rel="stylesheet" href="style\.css(?:\?[^"]*)?">',
+              lambda _: '<style>' + (dist / 'style.css').read_text() + '</style>', page)
 # Inline scripts retain document order and run once the body has been parsed.
 scripts = []
 def inline(match):
     source = dist / match.group(1)
     scripts.append('<script>' + source.read_text().replace('</script', '<\\/script') + '</script>')
     return ''
-page = re.sub(r'<script defer src="([^"]+)"></script>', inline, page)
+page = re.sub(r'<script defer src="([^"?]+)(?:\?[^"]*)?"></script>', inline, page)
 page = page.replace('</body>', ''.join(scripts) + '</body>')
 output = ROOT / 'Hanzi-Words.html'
 output.write_text(page)

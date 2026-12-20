@@ -4,7 +4,7 @@ Open `Hanzi-Words.html` in a browser. This single file works offline and can be 
 
 Use the small Night / Light button in the header to switch themes. Your choice is saved in this browser, including in the portable offline page.
 
-Search by Hanzi, pinyin (with or without tones), or meaning; press Enter to explore the first match. Click graph nodes or connection buttons to explore. Filter by deck, scroll to explore larger families, drag to pan, and use Reset view to restore the current family. Compact cards use curved connectors anchored to their edges; related words are ordered to reduce crossings.
+Search by Hanzi, pinyin (with or without tones), or meaning; press Enter to explore the first match. In Words, **Starting deck** limits the left list. Set **Graph connections** to **Selected deck** to explore within it or **All decks** to follow connections across the published collection while keeping the left list filtered. Click graph nodes or connection buttons to explore. Scroll to see larger families, drag to pan, and use Reset view to restore the current family.
 
 The page displays the snapshot capture time and graph counts. A refresh stores the full Anki snapshot locally in `data/private/anki-snapshot.json`, which is ignored by Git. The builder excludes notes tagged `sensitive` and the configured ban-list entries before generating the public graph. This is an offline snapshot, not a live connection or a claim about review mastery. Only notes actually present in Anki are included. Refreshing reads Anki without changing it.
 
