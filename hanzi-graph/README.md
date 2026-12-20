@@ -8,6 +8,8 @@ Search by Hanzi, pinyin (with or without tones), or meaning; press Enter to expl
 
 The page displays the snapshot capture time and graph counts. A refresh stores the full Anki snapshot locally in `data/private/anki-snapshot.json`, which is ignored by Git. The builder excludes notes tagged `sensitive` and the configured ban-list entries before generating the public graph. This is an offline snapshot, not a live connection or a claim about review mastery. Only notes actually present in Anki are included. Refreshing reads Anki without changing it.
 
+In Words, characters that appear only inside a longer entry show dictionary pinyin and a short English gloss where available. Search includes these readings and glosses. The detail panel identifies their dictionary source.
+
 Each Hanzi-only alternative on a vocabulary card becomes a node; sentence exercises and numeric slang are excluded. Characters within vocabulary are included even when they lack standalone cards; these are marked as components. Links mean adding a prefix or suffix to form a longer entry present in the snapshot. Intermediate known words are retained; redundant direct links are removed. This describes spelling connections, not etymology, radicals, or guaranteed semantic composition. Repeated characters are handled by position. Names are included and counted with words. Card meanings/hints are retained verbatim.
 
 With desktop Anki open and AnkiConnect enabled, refresh the collection snapshot and rebuild both versions:
